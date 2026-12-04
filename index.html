@@ -5,144 +5,150 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Auren AI | Ventas sin pausa</title>
 <link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<!--
+  Diseño pulido con unslop, de Damir Sokolovsky (@heydamir), CC BY 4.0
+  https://github.com/heydamir/unslop
+-->
 <style>
   :root{
-    --ink: #0a0e1f;
-    --panel: #121a35;
-    --panel-2: #19224a;
-    --paper: #f5f7fb;
-    --muted: #97a0bd;
-    --muted-2: #626a89;
-    --line: rgba(245,247,251,0.09);
-    --line-strong: rgba(245,247,251,0.18);
-    --glow: #93a7ff;
-    --glow-bright: #b9c4ff;
-    --glow-soft: rgba(147,167,255,0.14);
-    --glow-line: rgba(147,167,255,0.38);
-    --sys: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --ease: cubic-bezier(.22,.61,.36,1);
+    /* rampa neutra cálida: el mostrador del negocio de noche */
+    --bg-deep: #12110f;
+    --bg: #161513;
+    --card: #1c1a18;
+    --raised: #262421;
+    --raised-2: #2f2c28;
+    --text: #efe9de;
+    --text-2: #aaa398;
+    --text-3: #8a847a;
+    --line: rgba(239,233,222,0.08);
+    --line-strong: rgba(239,233,222,0.14);
+    /* un acento: la luz de la lámpara / la pantalla que se prende */
+    --accent: #f0a35e;
+    --accent-ink: #1f1b16;
+    --live: #4cc38a;
+
+    --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   *{ box-sizing:border-box; }
-  html{ background:var(--ink); }
+  html{ background:var(--bg); }
   body{
     margin:0;
-    background:var(--ink);
-    color:var(--paper);
-    font-family:var(--sys);
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:15px;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
     opacity:0;
-    transform:translateY(8px) scale(.996);
   }
-  body.page-ready{ opacity:1; transform:translateY(0) scale(1); transition:opacity .5s var(--ease), transform .5s var(--ease); }
-  body.page-leaving{ opacity:0; transform:translateY(-8px) scale(.996); transition:opacity .32s var(--ease), transform .32s var(--ease); }
+  body.page-ready{ opacity:1; transition:opacity .4s var(--ease); }
+  body.page-leaving{ opacity:0; transition:opacity .24s var(--ease); }
   img{ max-width:100%; display:block; }
   a{ color:inherit; text-decoration:none; }
   button{ font-family:inherit; }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
 
-  ::selection{ background:var(--glow-soft); color:var(--paper); }
+  ::selection{ background:rgba(240,163,94,0.3); color:var(--text); }
 
-  /* ---------- type scale ---------- */
-  .eyebrow{
-    font-size:11px;
-    font-weight:600;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--muted);
+  /* ---------- tipografía ---------- */
+  .label{
+    font-size:14px;
+    line-height:20px;
+    font-weight:500;
+    color:var(--text-3);
   }
-  .eyebrow.glow{ color:var(--glow-bright); }
 
   h1,h2,h3{
     margin:0;
-    font-weight:800;
-    letter-spacing:-0.03em;
-    line-height:1.02;
+    font-weight:500;
     text-wrap:balance;
   }
-  h1{ font-size:clamp(2.4rem, 5.6vw, 4.6rem); }
-  h2{ font-size:clamp(2rem, 4vw, 3.1rem); }
-  h3{ font-size:1.15rem; letter-spacing:-0.01em; }
+  h1{ font-size:clamp(2.5rem, 5.4vw, 4.25rem); line-height:1.04; letter-spacing:-0.03em; }
+  h2{ font-size:clamp(2rem, 3.6vw, 2.75rem); line-height:1.1; letter-spacing:-0.02em; }
+  h3{ font-size:18px; line-height:24px; letter-spacing:0; }
 
   p{ margin:0; }
   .lede{
-    font-size:clamp(1.02rem, 1.6vw, 1.2rem);
-    line-height:1.55;
-    color:var(--muted);
-    max-width:38rem;
+    font-size:18px;
+    line-height:28px;
+    color:var(--text-2);
+    max-width:36rem;
   }
-  .body-sm{ font-size:.95rem; line-height:1.6; color:var(--muted); max-width:34rem; }
+  .body-sm{ font-size:15px; line-height:24px; color:var(--text-2); max-width:32rem; }
+  .mono{ font-family:var(--mono); font-variant-numeric:tabular-nums; }
 
-  .max{ max-width:1180px; margin:0 auto; padding:0 24px; }
+  .max{ max-width:1200px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .max{ padding:0 20px; } }
 
-  /* ---------- reveal ---------- */
-  .reveal{ opacity:0; transform:translateY(20px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+  /* ---------- entrada ---------- */
+  .reveal{ opacity:0; transform:translateY(8px); transition:opacity .4s var(--ease), transform .4s var(--ease); }
   .reveal.in{ opacity:1; transform:translateY(0); }
-  .reveal.d1{ transition-delay:.08s; }
-  .reveal.d2{ transition-delay:.16s; }
-  .reveal.d3{ transition-delay:.24s; }
-  .reveal.d4{ transition-delay:.32s; }
+  .reveal.d1{ transition-delay:.05s; }
+  .reveal.d2{ transition-delay:.1s; }
+  .reveal.d3{ transition-delay:.15s; }
+  .reveal.d4{ transition-delay:.2s; }
   @media (prefers-reduced-motion: reduce){
-    body{ opacity:1 !important; transform:none !important; transition:none !important; }
+    body{ opacity:1 !important; transition:none !important; }
     .reveal{ opacity:1; transform:none; transition:none; }
     * { animation-duration:.001ms !important; animation-iteration-count:1 !important; }
   }
 
-  /* ---------- nav ---------- */
+  /* ---------- navegación ---------- */
   .nav{
     position:fixed; top:0; left:0; right:0; z-index:100;
-    padding:16px 20px;
+    border-bottom:1px solid transparent;
+    transition:background-color .2s var(--ease), border-color .2s var(--ease);
   }
+  .nav.scrolled{ background:rgba(22,21,19,0.92); border-bottom-color:var(--line); }
   .nav-inner{
-    max-width:1180px; margin:0 auto;
+    max-width:1200px; margin:0 auto; padding:0 32px;
+    height:64px;
     display:flex; align-items:center; justify-content:space-between;
-    padding:10px 18px;
-    border-radius:16px;
-    border:1px solid var(--line);
-    background:rgba(16,21,42,0.6);
-    backdrop-filter:blur(18px) saturate(140%);
-    -webkit-backdrop-filter:blur(18px) saturate(140%);
-    transition:background .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
   }
-  .nav.scrolled .nav-inner{
-    background:rgba(11,15,32,0.82);
-    border-color:var(--line-strong);
-    box-shadow:0 18px 40px rgba(0,0,0,0.35);
-  }
-  .brand{ display:flex; align-items:center; gap:9px; color:var(--paper); }
+  @media (max-width:640px){ .nav-inner{ padding:0 20px; } }
+  .brand{ display:flex; align-items:center; gap:8px; color:var(--text); }
   .brand-mark{ flex-shrink:0; }
-  .brand span{ font-weight:800; font-size:.95rem; letter-spacing:.01em; }
+  .brand span{ font-weight:600; font-size:17px; }
 
-  .nav-links{ display:flex; align-items:center; gap:34px; }
+  .nav-links{ display:flex; align-items:center; gap:32px; }
   .nav-link{
-    font-size:12.5px; font-weight:600; letter-spacing:.02em; color:var(--muted);
-    transition:color .2s var(--ease); position:relative; padding:4px 0;
+    font-size:14px; font-weight:500; color:var(--text-2);
+    transition:color .15s var(--ease); position:relative; padding:4px 0;
   }
-  .nav-link::after{
-    content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px;
-    background:var(--paper); transform:scaleX(0); transform-origin:left;
-    transition:transform .25s var(--ease);
+  .nav-link:hover, .nav-link.active{ color:var(--text); }
+  .nav-link.active::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px; background:var(--text);
   }
-  .nav-link:hover, .nav-link.active{ color:var(--paper); }
-  .nav-link.active::after, .nav-link:hover::after{ transform:scaleX(1); }
 
-  .nav-cta{ display:flex; align-items:center; gap:10px; }
+  .nav-cta{ display:flex; align-items:center; gap:20px; }
+  .nav-login{ font-size:14px; font-weight:500; color:var(--text-2); transition:color .15s var(--ease); }
+  .nav-login:hover{ color:var(--text); }
+
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    border-radius:11px; font-size:13px; font-weight:600; letter-spacing:.01em;
-    padding:10px 18px; border:1px solid transparent; cursor:pointer;
-    transition:transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease), background .22s var(--ease);
+    height:44px; padding:0 20px;
+    border-radius:10px; font-size:15px; font-weight:500;
+    border:1px solid transparent; cursor:pointer;
+    transition:background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), transform .15s var(--ease);
     white-space:nowrap;
   }
-  .btn-primary{ background:var(--paper); color:var(--ink); }
-  .btn-primary:hover{ transform:translateY(-1px); box-shadow:0 10px 26px rgba(245,247,251,0.18); background:#ffffff; }
-  .btn-ghost{ border-color:var(--line-strong); color:var(--paper); background:transparent; }
-  .btn-ghost:hover{ transform:translateY(-1px); border-color:var(--muted); background:rgba(245,247,251,0.05); }
+  .btn:active{ transform:scale(.98); }
+  .btn-sm{ height:36px; padding:0 16px; font-size:14px; border-radius:8px; }
+  .btn-primary{ background:var(--text); color:var(--accent-ink); box-shadow:inset 0 1px 0 rgba(255,255,255,0.4); }
+  .btn-primary:hover{ background:#ffffff; }
+  .btn-ghost{ background:var(--raised); border-color:var(--line-strong); color:var(--text); box-shadow:inset 0 1px 0 rgba(255,255,255,0.06); }
+  .btn-ghost:hover{ background:var(--raised-2); }
   .btn-block{ width:100%; }
 
-  .burger{ display:none; width:38px; height:38px; border-radius:10px; border:1px solid var(--line-strong); background:transparent; align-items:center; justify-content:center; }
+  .burger{ display:none; width:36px; height:36px; border-radius:8px; border:1px solid var(--line-strong); background:transparent; align-items:center; justify-content:center; cursor:pointer; }
   .burger span, .burger span::before, .burger span::after{
-    content:""; display:block; width:16px; height:1.5px; background:var(--paper); position:relative; transition:transform .25s var(--ease), opacity .25s var(--ease);
+    content:""; display:block; width:16px; height:1.5px; background:var(--text); position:relative; transition:transform .2s var(--ease), opacity .2s var(--ease);
   }
   .burger span::before, .burger span::after{ position:absolute; left:0; }
   .burger span::before{ top:-5px; }
@@ -152,252 +158,447 @@
   .burger.open span::after{ transform:translateY(-5px) rotate(-45deg); }
 
   .mobile-backdrop{
-    position:fixed; inset:0; z-index:105; background:rgba(5,7,16,0.7);
-    opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+    position:fixed; inset:0; z-index:105; background:rgba(10,9,8,0.7);
+    opacity:0; pointer-events:none; transition:opacity .2s var(--ease);
   }
   .mobile-backdrop.open{ opacity:1; pointer-events:auto; }
 
   .mobile-panel{
     position:fixed; top:0; right:0; height:100%; width:100%; max-width:320px;
-    background:var(--ink); z-index:110; padding:24px 28px 40px;
-    border-left:1px solid var(--line-strong);
-    box-shadow:-30px 0 80px rgba(0,0,0,0.5);
-    display:flex; flex-direction:column; gap:2px; overflow-y:auto;
-    transform:translateX(100%); transition:transform .35s var(--ease);
+    background:var(--bg-deep); z-index:110; padding:16px 24px 40px;
+    border-left:1px solid var(--line);
+    display:flex; flex-direction:column; overflow-y:auto;
+    transform:translateX(100%); transition:transform .3s var(--ease);
   }
   .mobile-panel.open{ transform:translateX(0); }
   .mobile-close{
-    align-self:flex-end; width:38px; height:38px; border-radius:10px; margin-bottom:24px;
-    border:1px solid var(--line-strong); background:transparent; color:var(--paper);
-    display:flex; align-items:center; justify-content:center; flex-shrink:0;
-    transition:background .2s var(--ease), border-color .2s var(--ease);
+    align-self:flex-end; width:36px; height:36px; border-radius:8px; margin-bottom:24px;
+    border:1px solid var(--line-strong); background:transparent; color:var(--text);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; cursor:pointer;
+    transition:background-color .15s var(--ease);
   }
-  .mobile-close:hover{ background:var(--panel-2); border-color:var(--muted); }
+  .mobile-close:hover{ background:var(--raised); }
   .mobile-panel a{
-    font-size:1.05rem; font-weight:700; letter-spacing:-0.01em; color:var(--paper);
-    padding:14px 2px; border-bottom:1px solid var(--line);
+    font-size:17px; font-weight:500; color:var(--text);
+    padding:12px 0; border-bottom:1px solid var(--line);
   }
-  .mobile-panel .btn{ width:100%; margin-top:14px; border-bottom:none; padding:13px 18px; }
-  .mobile-panel a.btn-primary{ color:var(--ink); }
-  .mobile-panel .btn:first-of-type{ margin-top:22px; }
+  .mobile-panel .btn{ width:100%; margin-top:12px; border-bottom:none; padding:0 20px; }
+  .mobile-panel a.btn-primary{ color:var(--accent-ink); }
+  .mobile-panel .btn:first-of-type{ margin-top:24px; }
   @media (prefers-reduced-motion: reduce){ .mobile-panel{ transition:none; } .mobile-backdrop{ transition:none; } }
 
   @media (max-width:900px){
     .nav-links{ display:none; }
-    .nav-cta > .btn{ display:none; }
+    .nav-cta > .btn, .nav-cta > .nav-login{ display:none; }
     .burger{ display:flex; }
   }
 
   /* ---------- hero ---------- */
-  .hero{ padding:168px 0 90px; position:relative; }
-  .hero::before{
-    content:"";
-    position:absolute; top:-120px; left:50%; transform:translateX(-50%);
-    width:900px; height:520px; pointer-events:none;
-    background:radial-gradient(closest-side, var(--glow-soft), transparent 72%);
-    opacity:.55; z-index:0;
-  }
+  .hero{ min-height:100vh; display:flex; align-items:center; padding:112px 0 80px; position:relative; }
+  .hero > .max{ width:100%; }
   .hero-grid{
-    position:relative; z-index:1;
-    display:grid; grid-template-columns:1.1fr .9fr; gap:64px; align-items:center;
+    display:grid; grid-template-columns:1.15fr .85fr; gap:64px; align-items:center;
   }
-  @media (max-width:960px){ .hero-grid{ grid-template-columns:1fr; gap:56px; } }
+  @media (max-width:960px){ .hero-grid{ grid-template-columns:1fr; gap:56px; } .hero{ min-height:0; padding-top:112px; } }
 
+  .hero-kicker{ display:flex; align-items:center; gap:8px; }
+  .hero-kicker .live-dot{ width:8px; height:8px; border-radius:50%; background:var(--live); flex-shrink:0; }
   .hero h1{ margin-top:20px; }
-  .hero h1 em{ font-style:normal; color:var(--glow-bright); }
+  .hero h1 .soft{ color:var(--text-2); }
   .hero .lede{ margin-top:24px; }
-  .hero-ctas{ display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
+  .hero-ctas{ display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
 
-  .proof{ display:flex; gap:28px; margin-top:44px; }
-  .proof-item{ }
-  .proof-num{ font-size:1.7rem; font-weight:800; letter-spacing:-0.02em; }
-  .proof-num span{ color:var(--glow-bright); }
-  .proof-label{ font-size:11.5px; color:var(--muted-2); margin-top:2px; text-transform:uppercase; letter-spacing:.08em; }
+  .proof{ display:flex; gap:48px; margin-top:48px; padding-top:24px; border-top:1px solid var(--line); max-width:36rem; }
+  .proof-num{ font-size:28px; line-height:32px; font-weight:500; font-variant-numeric:tabular-nums; }
+  .proof-label{ font-size:14px; line-height:20px; color:var(--text-3); margin-top:4px; }
 
-  /* ---------- iphone / chat mockup ---------- */
+  /* ---------- teléfono / chat ---------- */
   .phone-wrap{ display:flex; flex-direction:column; align-items:center; }
   .iphone{
-    width:100%; max-width:300px;
-    border-radius:46px;
-    background:linear-gradient(165deg, #1c2444, #0a0e1f 60%);
+    width:100%; max-width:304px;
+    border-radius:48px;
+    background:#0d0c0b;
     border:1px solid var(--line-strong);
-    box-shadow:0 40px 90px rgba(0,0,0,0.55), inset 0 0 0 1.5px rgba(245,247,251,0.06);
+    box-shadow:0 32px 64px rgba(0,0,0,0.45);
     padding:10px;
     position:relative;
   }
   .iphone-notch{
     position:absolute; top:10px; left:50%; transform:translateX(-50%);
-    width:84px; height:22px; border-radius:14px; background:#04050a; z-index:5;
+    width:84px; height:24px; border-radius:12px; background:#000; z-index:5;
   }
   .iphone-screen{
-    border-radius:36px; overflow:hidden; background:var(--ink);
-    display:flex; flex-direction:column; height:520px; position:relative;
+    border-radius:38px; overflow:hidden; background:var(--bg-deep);
+    display:flex; flex-direction:column; height:540px; position:relative;
   }
 
-  .ios-statusbar{ display:flex; align-items:center; justify-content:space-between; padding:16px 22px 4px; font-size:13px; font-weight:600; color:var(--paper); font-variant-numeric:tabular-nums; }
-  .ios-icons{ display:flex; align-items:center; gap:5px; color:var(--paper); }
+  .ios-statusbar{ display:flex; align-items:center; justify-content:space-between; padding:16px 24px 4px; font-size:13px; font-weight:600; color:var(--text); font-variant-numeric:tabular-nums; }
+  .ios-icons{ display:flex; align-items:center; gap:4px; color:var(--text); }
 
-  .chat-screen{ flex:1; display:flex; flex-direction:column; min-height:0; transition:opacity .22s var(--ease), transform .22s var(--ease); }
-  .chat-screen.switching{ opacity:0; transform:translateX(10px) scale(.985); }
+  .chat-screen{ flex:1; display:flex; flex-direction:column; min-height:0; transition:opacity .2s var(--ease); }
+  .chat-screen.switching{ opacity:0; }
 
-  .wa-header{ display:flex; align-items:center; gap:10px; padding:10px 14px 12px; border-bottom:1px solid var(--line); }
-  .wa-back{ color:var(--muted); flex-shrink:0; }
-  .wa-avatar{ width:32px; height:32px; border-radius:50%; background:var(--glow-soft); border:1px solid var(--glow-line); display:flex; align-items:center; justify-content:center; color:var(--glow-bright); flex-shrink:0; }
-  .wa-name{ font-size:13px; font-weight:700; }
-  .wa-status{ font-size:10.5px; color:#6bdc8f; display:flex; align-items:center; gap:5px; margin-top:1px; }
-  .wa-status::before{ content:""; width:6px; height:6px; border-radius:50%; background:#3ee076; box-shadow:0 0 0 3px rgba(62,224,118,0.18); }
+  .wa-header{ display:flex; align-items:center; gap:10px; padding:8px 16px 12px; border-bottom:1px solid var(--line); }
+  .wa-back{ color:var(--text-3); flex-shrink:0; }
+  .wa-avatar{ width:32px; height:32px; border-radius:50%; background:var(--raised); border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center; color:var(--text-2); flex-shrink:0; }
+  .wa-name{ font-size:13px; font-weight:600; }
+  .wa-status{ font-size:11px; color:var(--text-3); display:flex; align-items:center; gap:4px; margin-top:2px; }
+  .wa-status::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--live); }
 
-  .phone-body{ padding:14px 12px; flex:1; display:flex; flex-direction:column; gap:8px; justify-content:flex-end; overflow:hidden; }
-  .bubble{ max-width:84%; padding:8px 12px; border-radius:14px; font-size:12px; line-height:1.42; opacity:0; transform:translateY(8px); animation:bubbleIn .5s var(--ease) forwards; }
-  .bubble.in{ background:var(--panel-2); border:1px solid var(--line); border-bottom-left-radius:4px; align-self:flex-start; color:#dfe1e6; }
-  .bubble.out{ background:var(--glow); color:var(--ink); border-bottom-right-radius:4px; align-self:flex-end; font-weight:600; }
+  .phone-body{ padding:12px; flex:1; display:flex; flex-direction:column; gap:8px; justify-content:flex-end; overflow:hidden; }
+  .bubble{ max-width:84%; padding:8px 12px 6px; border-radius:14px; font-size:12px; line-height:17px; }
+  .bubble.in{ background:var(--raised); border:1px solid var(--line); border-bottom-left-radius:4px; align-self:flex-start; color:var(--text); }
+  .bubble.out{ background:var(--accent); color:var(--accent-ink); border-bottom-right-radius:4px; align-self:flex-end; }
+  .bubble .meta{ display:flex; justify-content:flex-end; align-items:center; gap:4px; margin-top:2px; font-family:var(--mono); font-size:11px; line-height:14px; font-variant-numeric:tabular-nums; }
+  .bubble.in .meta{ color:var(--text-3); }
+  .bubble.out .meta{ color:rgba(31,27,22,0.62); }
   @keyframes bubbleIn{ to{ opacity:1; transform:translateY(0); } }
 
-  .typing{ align-self:flex-start; display:flex; gap:4px; padding:10px 13px; border-radius:14px; border-bottom-left-radius:4px; background:var(--panel-2); border:1px solid var(--line); opacity:0; animation:bubbleIn .4s var(--ease) forwards; }
-  .typing i{ width:5px; height:5px; border-radius:50%; background:var(--muted); animation:blink 1.1s infinite ease-in-out; }
+  .typing{ align-self:flex-start; display:flex; gap:4px; padding:10px 12px; border-radius:14px; border-bottom-left-radius:4px; background:var(--raised); border:1px solid var(--line); opacity:0; animation:bubbleIn .3s var(--ease) forwards; }
+  .typing i{ width:5px; height:5px; border-radius:50%; background:var(--text-3); animation:blink 1.1s infinite ease-in-out; }
   .typing i:nth-child(2){ animation-delay:.15s; }
   .typing i:nth-child(3){ animation-delay:.3s; }
   @keyframes blink{ 0%,80%,100%{ opacity:.25; } 40%{ opacity:1; } }
 
-  .wa-inputbar{ display:flex; align-items:center; gap:8px; padding:10px 12px 14px; border-top:1px solid var(--line); }
-  .wa-input-pill{ flex:1; background:var(--panel-2); border:1px solid var(--line); border-radius:999px; padding:8px 14px; font-size:11.5px; color:var(--muted-2); }
-  .wa-mic{ width:30px; height:30px; border-radius:50%; background:var(--glow); color:var(--ink); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .wa-inputbar{ display:flex; align-items:center; gap:8px; padding:8px 12px 16px; border-top:1px solid var(--line); }
+  .wa-input-pill{ flex:1; background:var(--raised); border:1px solid var(--line); border-radius:16px; padding:8px 12px; font-size:12px; color:var(--text-3); }
+  .wa-mic{ width:32px; height:32px; border-radius:50%; background:var(--raised-2); color:var(--text-2); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
 
-  .phone-caption{ margin-top:16px; font-size:.8rem; color:var(--muted-2); text-align:center; max-width:280px; }
-
-  .phone-tabs{ display:flex; gap:8px; margin-top:22px; }
+  .phone-tabs{ display:flex; gap:4px; margin-top:24px; padding:4px; border-radius:10px; background:var(--card); border:1px solid var(--line); }
   .phone-tab{
-    font-family:inherit; font-size:12px; font-weight:600; letter-spacing:.01em;
-    padding:8px 16px; border-radius:999px; border:1px solid var(--line-strong);
-    background:transparent; color:var(--muted); cursor:pointer;
-    transition:background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+    font-family:inherit; font-size:13px; font-weight:500;
+    height:32px; padding:0 16px; border-radius:6px; border:0;
+    background:transparent; color:var(--text-2); cursor:pointer;
+    transition:background-color .15s var(--ease), color .15s var(--ease);
   }
-  .phone-tab:hover{ color:var(--paper); border-color:var(--muted); }
-  .phone-tab.active{ background:var(--paper); color:var(--ink); border-color:var(--paper); }
+  .phone-tab:hover{ color:var(--text); }
+  .phone-tab.active{ background:var(--raised-2); color:var(--text); box-shadow:inset 0 1px 0 rgba(255,255,255,0.06); }
 
-  /* ---------- who is alex ---------- */
-  .alex-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:64px; align-items:center; }
-  @media (max-width:900px){ .alex-grid{ grid-template-columns:1fr; gap:48px; } .alex-visual{ order:-1; } }
+  .phone-caption{ margin-top:12px; font-size:13px; line-height:20px; color:var(--text-3); text-align:center; max-width:280px; }
 
-  .alex-points{ list-style:none; margin:26px 0 0; padding:0; display:flex; flex-direction:column; gap:12px; }
-  .alex-points li{ font-size:.92rem; color:#dfe1e6; padding-left:22px; position:relative; }
-  .alex-points li::before{ content:""; position:absolute; left:0; top:8px; width:6px; height:6px; border-radius:50%; background:var(--glow-bright); }
 
-  .alex-visual{ display:flex; flex-direction:column; align-items:center; }
-  .alex-badge{ position:relative; width:160px; height:160px; display:flex; align-items:center; justify-content:center; }
-  .alex-avatar{
-    width:88px; height:88px; border-radius:50%; position:relative; z-index:2;
-    background:var(--panel-2); border:1px solid var(--line-strong);
-    display:flex; align-items:center; justify-content:center;
-    font-size:2rem; font-weight:800; color:var(--paper);
+  /* ---------- teléfono v2: flota, se inclina con el cursor, isla dinámica ---------- */
+  .phone-stage{ perspective:1200px; width:100%; display:flex; justify-content:center; }
+  .phone-float{ position:relative; width:100%; max-width:304px; }
+  .phone-float .iphone{ position:relative; z-index:1; }
+  .phone-body{ -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 48px); mask-image:linear-gradient(to bottom, transparent 0, #000 48px); }
+  .bubble.out .b-dots{ display:none; gap:4px; padding:5px 2px 4px; }
+  .bubble.out.is-typing .b-dots{ display:flex; }
+  .bubble.out.is-typing .b-text{ display:none; }
+  .b-text{ display:block; }
+  .b-dots i{ width:5px; height:5px; border-radius:50%; background:rgba(31,27,22,0.55); animation:blink 1.1s infinite ease-in-out; }
+  .b-dots i:nth-child(2){ animation-delay:.15s; } .b-dots i:nth-child(3){ animation-delay:.3s; }
+
+  .iphone-notch{ display:flex; align-items:center; padding:0 12px; overflow:hidden;
+    transition:width .6s cubic-bezier(.34,1.25,.64,1), height .6s cubic-bezier(.34,1.25,.64,1), border-radius .6s var(--ease); }
+  .iphone.island-open .iphone-notch{ width:calc(100% - 36px); height:58px; border-radius:26px; }
+  .island-content{ display:flex; align-items:center; gap:10px; min-width:0; white-space:nowrap; opacity:0; transform:scale(.92); transition:opacity .2s var(--ease), transform .4s var(--ease); }
+  .iphone.island-open .island-content{ opacity:1; transform:none; transition-delay:.2s; }
+  .island-av{ width:32px; height:32px; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-size:13px; font-weight:600; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .island-txt{ display:flex; flex-direction:column; min-width:0; }
+  .island-k{ font-size:11px; line-height:14px; color:var(--text-3); }
+  .island-v{ font-size:12px; line-height:16px; color:var(--text); overflow:hidden; text-overflow:ellipsis; }
+  .ios-statusbar{ transition:opacity .3s var(--ease); }
+  .iphone.island-open .ios-statusbar{ opacity:0; }
+
+  .float-chip{ position:absolute; left:-88px; top:56%; z-index:6; display:flex; align-items:center; gap:8px;
+    padding:8px 12px; border-radius:12px; background:rgba(38,36,33,0.86); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    border:1px solid var(--line-strong); box-shadow:0 12px 32px rgba(0,0,0,0.35);
+    font-size:12px; line-height:16px; color:var(--text-2); white-space:nowrap; pointer-events:none;
+    opacity:0; transform:translateY(10px) scale(.9);
+    transition:opacity .3s var(--ease), transform .55s cubic-bezier(.34,1.4,.64,1); }
+  .float-chip.show{ opacity:1; transform:none; }
+  .float-chip b{ font-weight:500; color:var(--accent); }
+  .chip-dot{ width:7px; height:7px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+  @media (max-width:560px){ .float-chip{ left:-8px; } }
+
+  .phone-tabs{ position:relative; }
+  .phone-tab{ position:relative; z-index:1; }
+  .phone-tab.active{ background:transparent; box-shadow:none; }
+  .tab-pill{ position:absolute; top:4px; left:0; width:0; height:32px; border-radius:6px; overflow:hidden;
+    background:var(--raised-2); box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);
+    transition:transform .5s cubic-bezier(.34,1.2,.64,1), width .5s cubic-bezier(.34,1.2,.64,1); }
+  .tab-pill i{ position:absolute; left:0; bottom:0; width:100%; height:2px; background:var(--text-3); transform:scaleX(0); transform-origin:left; transition:transform .7s var(--ease); }
+
+  /* ---------- quién es alex ---------- */
+  .alex-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:64px; align-items:center; }
+  @media (max-width:900px){ .alex-grid{ grid-template-columns:1fr; gap:48px; } }
+
+  .alex-copy h2{ margin-top:12px; }
+  .alex-copy .lede{ margin-top:20px; }
+  .alex-points{ list-style:none; margin:28px 0 0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .alex-points li{ display:flex; gap:10px; align-items:flex-start; font-size:15px; line-height:22px; color:var(--text); }
+  .alex-points li svg{ flex-shrink:0; margin-top:3px; color:var(--text-3); }
+
+  /* aviso que te llega cuando alguien ya quiere comprar */
+  .alex-visual{ display:flex; flex-direction:column; align-items:stretch; max-width:400px; width:100%; justify-self:end; }
+  @media (max-width:900px){ .alex-visual{ justify-self:start; } }
+  .handoff{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:20px; box-shadow:0 24px 48px rgba(0,0,0,0.3);
   }
-  .alex-ring{ position:absolute; inset:0; margin:auto; width:88px; height:88px; border-radius:50%; border:1px solid var(--glow-line); animation:ringPulse 2.8s var(--ease) infinite; }
-  .alex-ring.r2{ animation-delay:1.4s; }
-  @keyframes ringPulse{ 0%{ transform:scale(1); opacity:.9; } 100%{ transform:scale(1.7); opacity:0; } }
+  .handoff-head{ display:flex; align-items:center; justify-content:space-between; }
+  .handoff-from{ display:flex; align-items:center; gap:8px; font-size:13px; font-weight:500; color:var(--text-2); }
+  .handoff-from img{ width:16px; height:16px; opacity:.8; }
+  .handoff-time{ font-size:12px; color:var(--text-3); }
+  .handoff-tag{ margin-top:16px; font-size:13px; font-weight:500; color:var(--accent); }
+  .handoff-title{ margin-top:4px; font-size:18px; line-height:24px; font-weight:500; }
+  .handoff-rows{ margin:16px 0 0; display:flex; flex-direction:column; border-top:1px solid var(--line); }
+  .handoff-rows div{ display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px; line-height:20px; }
+  .handoff-rows dt{ color:var(--text-3); }
+  .handoff-rows dd{ margin:0; color:var(--text); text-align:right; }
+  .handoff-action{
+    margin-top:16px; height:40px; border-radius:8px; background:var(--raised);
+    border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center; gap:8px;
+    font-size:14px; font-weight:500; color:var(--text);
+  }
+  .status-line{ display:flex; align-items:center; gap:8px; margin-top:16px; font-size:14px; line-height:20px; color:var(--text-2); }
+  .status-line::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--live); }
 
-  .status-line{ display:flex; align-items:center; justify-content:center; gap:6px; font-weight:700; font-size:.95rem; margin-top:22px; }
-  .status-line::before{ content:""; width:7px; height:7px; border-radius:50%; background:#3ee076; box-shadow:0 0 0 3px rgba(62,224,118,0.18); }
-  .alex-caption-sub{ text-align:center; margin-top:4px; font-size:.8rem; color:var(--muted-2); }
+  /* ---------- secciones ---------- */
+  section{ position:relative; }
+  .band{ padding:112px 0; }
+  .band.alt{ background:var(--bg-deep); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  @media (max-width:640px){ .band{ padding:80px 0; } }
 
-  /* ---------- section shells ---------- */
-  section{ position:relative; z-index:1; }
-  .band{ padding:110px 0; }
-  .band.alt{ background:linear-gradient(180deg, transparent, rgba(255,255,255,0.015) 12%, rgba(255,255,255,0.015) 88%, transparent); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .section-head{ display:flex; flex-wrap:wrap; gap:24px; justify-content:space-between; align-items:flex-end; margin-bottom:48px; }
+  .section-head h2{ margin-top:12px; max-width:40rem; }
 
-  .section-head{ display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; align-items:flex-end; margin-bottom:56px; }
-  .section-head h2{ margin-top:10px; }
-
-  /* ---------- feature grid ---------- */
-  .feature-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:22px; overflow:hidden; }
+  /* ---------- dolores ---------- */
+  .feature-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
   @media (max-width:800px){ .feature-grid{ grid-template-columns:1fr; } }
-  .feature{ background:var(--ink); padding:38px; transition:background .3s var(--ease); }
-  .feature:hover{ background:var(--panel); }
-  .feature h3{ margin-top:2px; }
-  .feature p{ margin-top:12px; font-size:.92rem; line-height:1.6; color:var(--muted); }
+  .feature{ background:var(--bg-deep); padding:32px; }
+  .feature p{ margin-top:8px; font-size:15px; line-height:24px; color:var(--text-2); max-width:40rem; }
   .feature.wide{ grid-column:1 / -1; }
+  .feature-icon{ display:block; width:20px; height:20px; margin-bottom:20px; color:var(--text-3); }
 
-  .pain-icon-wrap{ width:40px; height:40px; margin-bottom:20px; }
-  .pain-icon{ width:100%; height:100%; display:block; }
-
-  .clock-hand{ transform-origin:20px 20px; animation:tick 4s linear infinite; }
-  @keyframes tick{ to{ transform:rotate(360deg); } }
-
-  .pulse-dot{ animation:dotPulse 1.4s ease-in-out infinite; opacity:.35; transform-origin:center; }
-  .pulse-dot.dot2{ animation-delay:.2s; }
-  .pulse-dot.dot3{ animation-delay:.4s; }
-  @keyframes dotPulse{ 0%,100%{ opacity:.35; transform:scale(1); } 50%{ opacity:1; transform:scale(1.3); } }
-
-  .priority-bar.bar1{ transform-origin:left center; animation:barGrow 2.4s ease-in-out infinite; }
-  @keyframes barGrow{ 0%,100%{ width:26px; } 50%{ width:33px; } }
-
-  /* ---------- pricing ---------- */
-  .pricing-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; align-items:stretch; }
+  /* ---------- precios ---------- */
+  .pricing-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; align-items:stretch; }
   @media (max-width:960px){ .pricing-grid{ grid-template-columns:1fr; } }
   .plan{
-    border:1px solid var(--line); border-radius:22px; padding:34px;
-    background:var(--panel); display:flex; flex-direction:column;
-    transition:transform .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
+    border:1px solid var(--line); border-radius:16px; padding:32px;
+    background:var(--card); display:flex; flex-direction:column;
   }
-  .plan:hover{ transform:translateY(-4px); border-color:var(--line-strong); box-shadow:0 24px 50px rgba(0,0,0,0.3); }
-  .plan.featured{
-    background:linear-gradient(160deg, rgba(147,167,255,0.1), rgba(147,167,255,0.02));
-    border-color:var(--glow-line);
-  }
-  .plan.featured:hover{ box-shadow:0 26px 60px rgba(147,167,255,0.16); }
-  .plan-badge{ display:inline-flex; align-self:flex-start; padding:5px 11px; border-radius:999px; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--glow-line); color:var(--glow-bright); background:rgba(147,167,255,0.1); }
-  .plan-badge.muted{ border-color:var(--line-strong); color:var(--muted); background:rgba(245,247,251,0.05); }
-  .plan h3{ margin-top:18px; font-size:1.3rem; }
-  .plan-desc{ margin-top:8px; font-size:.86rem; color:var(--muted); line-height:1.5; min-height:44px; }
-  .plan-price{ margin-top:22px; }
-  .plan-old-row{ display:flex; align-items:center; gap:8px; }
-  .plan-strike{ font-size:.85rem; color:var(--muted-2); text-decoration:line-through; }
-  .offer-badge{ font-size:10px; font-weight:800; letter-spacing:.03em; text-transform:uppercase; color:var(--ink); background:var(--glow-bright); padding:2px 8px; border-radius:6px; white-space:nowrap; }
+  .plan.featured{ background:var(--raised); border-color:var(--line-strong); box-shadow:inset 0 1px 0 rgba(255,255,255,0.05); }
+  .plan-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:24px; }
+  .plan-badge{ display:inline-flex; align-items:center; height:24px; padding:0 8px; border-radius:6px; font-size:12px; font-weight:500; color:var(--text-2); background:var(--raised-2); border:1px solid var(--line); }
+  .plan.featured .plan-badge{ background:var(--bg); }
+  .plan h3{ font-size:20px; line-height:28px; }
+  .plan-desc{ margin-top:8px; font-size:14px; color:var(--text-2); line-height:20px; min-height:40px; }
+  .plan-price{ margin-top:24px; }
+  .plan-old-row{ display:flex; align-items:center; gap:8px; font-variant-numeric:tabular-nums; }
+  .plan-strike{ font-size:14px; color:var(--text-3); text-decoration:line-through; }
+  .offer-badge{ font-size:12px; line-height:16px; font-weight:500; color:var(--accent-ink); background:var(--accent); padding:2px 6px; border-radius:4px; white-space:nowrap; }
   .plan-price-row{ display:flex; align-items:baseline; gap:8px; margin-top:4px; }
-  .plan-price .amt{ font-size:2.4rem; font-weight:800; letter-spacing:-0.02em; }
-  .plan-price .per{ font-size:11px; color:var(--muted-2); text-transform:uppercase; letter-spacing:.06em; }
-  .plan-list{ list-style:none; margin:24px 0 0; padding:0; display:flex; flex-direction:column; gap:11px; flex:1; }
-  .plan-list li{ display:flex; gap:10px; font-size:.87rem; color:#dfe1e6; align-items:flex-start; }
-  .plan-list li svg{ flex-shrink:0; margin-top:2px; }
-  .plan .btn{ margin-top:28px; }
-  .plan .btn:disabled{ opacity:.45; cursor:not-allowed; }
-  .plan .btn:disabled:hover{ transform:none; box-shadow:none; border-color:var(--line-strong); background:transparent; }
-  .plan-soon{ margin-top:auto; padding-top:24px; font-size:.82rem; color:var(--muted-2); }
+  .plan-price .amt{ font-size:32px; line-height:40px; font-weight:500; letter-spacing:-0.01em; font-variant-numeric:tabular-nums; }
+  .plan-price .per{ font-size:14px; color:var(--text-3); }
+  .plan-list{ list-style:none; margin:24px 0 0; padding:24px 0 0; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:12px; flex:1; }
+  .plan-list li{ display:flex; gap:10px; font-size:14px; line-height:20px; color:var(--text); align-items:flex-start; }
+  .plan-list li svg{ flex-shrink:0; margin-top:2px; color:var(--text-3); }
+  .plan .btn{ margin-top:32px; }
+  .plan .btn:disabled{ opacity:.5; cursor:not-allowed; }
+  .plan .btn:disabled:hover{ background:var(--raised); }
+  .plan .btn:disabled:active{ transform:none; }
 
-  .plan-channels{ display:flex; flex-wrap:wrap; gap:7px; margin-top:16px; }
+  .plan-channels{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
   .ch-chip{
     display:inline-flex; align-items:center; gap:6px;
-    padding:5px 10px; border-radius:999px;
-    font-size:11px; font-weight:600; color:#dfe1e6;
-    border:1px solid var(--line-strong); background:rgba(245,247,251,0.04);
+    height:24px; padding:0 8px; border-radius:6px;
+    font-size:12px; font-weight:500; color:var(--text-2);
+    border:1px solid var(--line); background:var(--bg);
   }
-  .ch-chip svg{ width:13px; height:13px; flex-shrink:0; }
+  .ch-chip svg{ width:12px; height:12px; flex-shrink:0; color:var(--text-3); }
 
-  #precios{ scroll-margin-top:96px; }
+  #precios{ scroll-margin-top:80px; }
 
-  /* ---------- trust strip ---------- */
+  /* ---------- confianza ---------- */
   .trust-strip{ display:grid; grid-template-columns:repeat(3, 1fr); gap:40px; }
   @media (max-width:800px){ .trust-strip{ grid-template-columns:1fr; gap:32px; } }
-  .trust-item h3{ font-size:1.02rem; }
-  .trust-item p{ margin-top:10px; font-size:.88rem; line-height:1.6; color:var(--muted); }
+  .trust-item p{ margin-top:8px; font-size:15px; line-height:24px; color:var(--text-2); }
 
   /* ---------- footer ---------- */
-  footer{ padding:56px 0 40px; border-top:1px solid var(--line); }
+  footer{ padding:48px 0 40px; border-top:1px solid var(--line); }
   .footer-row{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
-  .footer-brand{ font-weight:800; font-size:1.05rem; }
-  .footer-meta{ font-size:11.5px; color:var(--muted-2); letter-spacing:.03em; }
-  .footer-links{ display:flex; gap:22px; }
-  .footer-links a{ font-size:12px; color:var(--muted); transition:color .2s; }
-  .footer-links a:hover{ color:var(--paper); }
+  .footer-brand{ font-weight:600; font-size:17px; }
+  .footer-meta{ font-size:13px; color:var(--text-3); }
+  .footer-links{ display:flex; flex-wrap:wrap; gap:20px; }
+  .footer-links a{ font-size:13px; color:var(--text-2); transition:color .15s var(--ease); }
+  .footer-links a:hover{ color:var(--text); }
+
+  /* =====================================================================
+     Animaciones (patrones de frontend-ui-animator, adaptados a HTML + CSS)
+     Solo transform, opacity y filter. Una curva: var(--ease)
+     ===================================================================== */
+  @media (prefers-reduced-motion: no-preference){ html{ scroll-behavior:smooth; } }
+
+  /* 1. Entrada del hero: titular palabra por palabra, luego el resto */
+  .h-word{ display:inline-block; opacity:0; transform:translateY(16px); filter:blur(6px); }
+  .hero-in .h-word{ animation:wordIn .8s var(--ease) both; animation-delay:calc(var(--w) * 55ms + 120ms); }
+  @keyframes wordIn{ to{ opacity:1; transform:none; filter:blur(0); } }
+
+  .intro{ opacity:0; transform:translateY(12px); }
+  .hero-in .intro{ animation:fadeUp .7s var(--ease) both; animation-delay:var(--d, 0ms); }
+  @keyframes fadeUp{ to{ opacity:1; transform:none; } }
+
+  .intro-phone{ opacity:0; transform:translateY(32px) scale(.96); }
+  .hero-in .intro-phone{ animation:phoneIn 1s var(--ease) both; animation-delay:250ms; }
+  @keyframes phoneIn{ to{ opacity:1; transform:none; } }
+
+  .proof-num{ min-width:5ch; }
+
+  /* 2. Aparición escalonada al hacer scroll */
+  .reveal-item{ opacity:0; transform:translateY(12px); transition:opacity .5s var(--ease), transform .5s var(--ease); transition-delay:calc(var(--i, 0) * 80ms + 100ms); }
+  .in .reveal-item{ opacity:1; transform:none; }
+
+  /* el aviso de Alex se arma línea por línea y "Quiere comprar" llega al final */
+  .handoff{ transform:translateY(16px) scale(.98); opacity:0; transition:opacity .6s var(--ease), transform .6s var(--ease); }
+  .in .handoff{ opacity:1; transform:none; }
+  .handoff-tag{ display:flex; align-items:center; gap:6px; }
+  .handoff-tag::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); transform:scale(0); transition:transform .4s var(--ease); transition-delay:calc(var(--i, 0) * 80ms + 300ms); }
+  .in .handoff-tag::before{ transform:scale(1); }
+
+  /* 3. Hover: foco de luz que sigue el cursor en las tarjetas */
+  .spot{ position:relative; isolation:isolate; }
+  .spot::after{
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1;
+    background:radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(239,233,222,0.06), transparent 70%);
+    opacity:0; transition:opacity .3s var(--ease);
+  }
+  .spot:hover::after{ opacity:1; }
+  .plan{ transition:opacity .5s var(--ease), transform .5s var(--ease), border-color .3s var(--ease); }
+  .plan:hover{ border-color:var(--line-strong); }
+  .plan.featured:hover{ border-color:rgba(239,233,222,0.22); }
+
+  /* microinteracciones en botones y enlaces */
+  .btn:not(:disabled):hover{ transform:translateY(-1px); }
+  .btn:not(:disabled):active{ transform:translateY(0) scale(.98); }
+  .btn svg{ transition:transform .2s var(--ease); }
+  .btn:hover svg{ transform:translateX(2px); }
+
+  .nav-link::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px; background:var(--text);
+    transform:scaleX(0); transform-origin:left; transition:transform .25s var(--ease);
+  }
+  .nav-link:hover::after, .nav-link.active::after{ transform:scaleX(1); }
+  .nav.scrolled{ backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+
+  .footer-links a, .nav-login{ position:relative; }
+
+  /* chat: cada burbuja nace desde su lado */
+  .bubble.in{ transform-origin:bottom left; }
+  .bubble.out{ transform-origin:bottom right; }
+  @keyframes bubbleIn{ from{ opacity:0; transform:translateY(6px) scale(.96); } to{ opacity:1; transform:none; } }
+
+  /* 4. Visuales de los dolores, en el lenguaje de line art de claude-animation-skills:
+        fondo oscuro, trazos finos, un punto sólido como protagonista, una línea de texto.
+        El ámbar solo aparece cuando actúa Alex */
+  .feature.wide{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.1fr); gap:48px; align-items:center; }
+  @media (max-width:900px){ .feature.wide{ grid-template-columns:1fr; gap:32px; } }
+  .feature-copy p{ max-width:34rem; }
+
+  .viz{ position:relative; font-size:12px; line-height:16px; color:var(--text-3); user-select:none; }
+  .viz-head{ display:flex; justify-content:space-between; align-items:baseline; font-size:12px; color:var(--text-3); margin-bottom:12px; }
+  .viz-head .mono{ color:var(--text); font-size:13px; }
+  .feature:not(.wide) .viz{ margin-bottom:28px; }
+
+  /* 4a. la escena: personajes 2D al estilo de stick-figure, con la paleta de la página */
+  .acts{ display:inline-flex; gap:4px; padding:2px; border-radius:8px; background:var(--bg); border:1px solid var(--line); }
+  .act{ height:24px; padding:0 8px; display:inline-flex; align-items:center; border-radius:6px; font-size:12px; color:var(--text-3); transition:background-color .3s var(--ease), color .3s var(--ease); }
+  .act.on{ background:var(--raised-2); color:var(--text); }
+  .act[data-act="con"].on{ color:var(--accent); }
+  .scene-clock{ font-variant-numeric:tabular-nums; }
+
+  .stage{ position:relative; --bub:0px; padding-top:var(--bub); }
+  .scene-svg{ display:block; width:100%; height:auto; overflow:visible; }
+  .scene-svg .stroke{ fill:none; stroke:var(--text-2); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+  .scene-svg .floor{ stroke:var(--line-strong); stroke-width:1; }
+  .scene-svg .head{ fill:var(--text); }
+  .scene-svg .alex-head{ fill:var(--accent); }
+  .scene-svg .ink{ fill:var(--accent-ink); }
+  .scene-svg .ink-stroke{ fill:none; stroke:var(--accent-ink); stroke-width:2; stroke-linecap:round; }
+  .scene-svg .zz text{ fill:var(--text-3); font-family:var(--mono); font-size:13px; }
+  .scene-svg .desk-phone{ fill:var(--raised-2); stroke:var(--text-3); stroke-width:1; }
+  .scene-svg .client-phone{ fill:var(--bg); stroke:var(--text-2); stroke-width:1.5; }
+  .scene-svg .phone-ring{ fill:none; stroke:var(--text); stroke-width:1; opacity:0; }
+  .scene-svg .ghost{ fill:none; stroke:var(--text-3); stroke-width:1; stroke-dasharray:3 4; opacity:0; }
+  .scene-svg g, .scene-svg circle, .scene-svg line, .scene-svg rect{ transform-box:fill-box; }
+  .scene-svg .owner-head{ transform-origin:50% 100%; transform:rotate(-14deg) translateY(4px); }
+  .scene-svg .eyes-open{ opacity:0; }
+  .scene-svg .mouth.m-sad, .scene-svg .mouth.m-happy{ opacity:0; }
+  .scene-svg .leg{ transform-origin:50% 0; }
+  .scene-svg .alex{ transform-origin:50% 100%; transform:scale(0); }
+  .scene-svg .alex-wave{ transform-origin:0% 100%; }
+  .scene-svg .phone-ring{ transform-origin:50% 50%; }
+
+  /* los z suben y se desvanecen mientras duerme: es un estado, no adorno */
+  .scene-svg .zz text{ opacity:0; }
+  .sleeping .zz text{ animation:zz 2.4s ease-out infinite; }
+  .sleeping .zz text:nth-child(2){ animation-delay:1.2s; }
+  @keyframes zz{ 0%{ opacity:0; transform:translateY(6px); } 30%{ opacity:1; } 100%{ opacity:0; transform:translateY(-10px); } }
+
+  .sb{
+    position:absolute; max-width:36%; padding:6px 10px; border-radius:12px; font-size:12px; line-height:16px;
+    opacity:0; pointer-events:none; transform-origin:bottom center;
+  }
+  .sb-client{ right:0; top:0; color:var(--text); background:var(--raised); border:1px solid var(--line-strong); border-bottom-right-radius:4px; }
+  .sb-alex{ left:34%; top:0; color:var(--accent-ink); background:var(--accent); border-bottom-left-radius:4px; max-width:34%; }
+  .sb-owner{ left:6%; top:14%; color:var(--text); background:var(--raised); border:1px solid var(--line-strong); border-bottom-left-radius:4px; }
+  .tag-3s{ position:absolute; left:58%; bottom:2%; font-size:12px; color:var(--accent); opacity:0; }
+  @media (max-width:600px){
+    .stage{ --bub:68px; }
+    .sb{ max-width:46%; }
+    .sb-alex{ left:0; max-width:46%; }
+    .sb-owner{ top:var(--bub); }
+  }
+  .scene-caption{ margin-top:12px; min-height:20px; font-size:13px; line-height:20px; color:var(--text-2); }
+  .scene-caption.alex{ color:var(--accent); }
+
+  /* 4b. la misma pregunta, otra vez */
+  .rep-feed{
+    height:176px; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:6px;
+    -webkit-mask-image:linear-gradient(to bottom, transparent, #000 48px); mask-image:linear-gradient(to bottom, transparent, #000 48px);
+  }
+  .rep-q, .rep-a{ max-width:80%; padding:6px 10px; border-radius:12px; font-size:12px; line-height:16px; flex-shrink:0; }
+  .rep-q{ align-self:flex-start; color:var(--text-2); border:1px solid var(--line-strong); border-bottom-left-radius:4px; }
+  .rep-a{ align-self:flex-end; color:var(--accent-ink); background:var(--accent); border-bottom-right-radius:4px; }
+
+  /* 4c. ordenar por intención */
+  .sort-status{ font-size:12px; color:var(--text-3); transition:color .3s var(--ease); }
+  .sort-status.done{ color:var(--accent); }
+  .sort-list{ position:relative; height:176px; }
+  .sort-row, .sort-scan{ position:absolute; left:0; right:0; height:40px; border-radius:8px; }
+  .sort-row{
+    display:grid; grid-template-columns:8px 1fr auto; align-items:center; gap:12px; padding:0 12px;
+    font-size:13px; color:var(--text);
+    transform:translateY(calc(var(--pos, 0) * 44px));
+    transition:transform .7s var(--ease), opacity .4s var(--ease);
+  }
+  .sort-row.no-anim{ transition:none; }
+  .s-dot{ width:8px; height:8px; border-radius:50%; background:var(--text-3); transition:background-color .3s var(--ease); }
+  .s-tag{ font-size:12px; color:var(--text-3); opacity:0; transition:opacity .3s var(--ease), color .3s var(--ease); }
+  .sort-row.seen .s-tag{ opacity:1; }
+  .sort-row.dim{ opacity:.45; }
+  .sort-row.hot{ background:var(--raised); box-shadow:inset 0 0 0 1px var(--line-strong); }
+  .sort-row.hot .s-dot{ background:var(--accent); }
+  .sort-row.hot .s-tag{ color:var(--accent); }
+  .sort-scan{ background:rgba(239,233,222,0.04); box-shadow:inset 0 0 0 1px var(--line); opacity:0; transform:translateY(0); transition:transform .35s var(--ease), opacity .3s var(--ease); }
+
+  /* Accesibilidad: sin movimiento si el usuario lo pide */
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; transition-delay:0ms !important; }
+    .h-word, .intro, .intro-phone, .reveal-item, .handoff{ opacity:1 !important; transform:none !important; filter:none !important; }
+    .handoff-tag::before{ transform:scale(1); }
+  }
 </style>
-<noscript><style>body{ opacity:1 !important; transform:none !important; }</style></noscript>
+<noscript><style>body{ opacity:1 !important; } .reveal, .reveal-item, .intro, .intro-phone, .h-word, .handoff{ opacity:1; transform:none; filter:none; } .handoff-tag::before{ transform:scale(1); }</style></noscript>
 </head>
 <body>
 
 <nav class="nav" id="nav">
   <div class="nav-inner">
     <a href="index.html" class="brand">
-      <img class="brand-mark" src="logo.png" width="26" height="26" alt="" aria-hidden="true">
-      <span>AUREN AI</span>
+      <img class="brand-mark" src="logo.png" width="24" height="24" alt="" aria-hidden="true">
+      <span>Auren AI</span>
     </a>
 
     <div class="nav-links">
@@ -408,8 +609,8 @@
     </div>
 
     <div class="nav-cta">
-      <a href="https://app.getaurenai.com/login" class="btn btn-ghost">Iniciar sesión</a>
-      <a href="agendar-demo.html" class="btn btn-primary">Agendar demo</a>
+      <a href="https://app.getaurenai.com/login" class="nav-login">Iniciar sesión</a>
+      <a href="agendar-demo.html" class="btn btn-primary btn-sm">Agendar demo</a>
       <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
     </div>
   </div>
@@ -418,7 +619,7 @@
 <div class="mobile-backdrop" id="mobileBackdrop"></div>
 <div class="mobile-panel" id="mobilePanel">
   <button class="mobile-close" id="mobileClose" aria-label="Cerrar menú">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
   <a href="index.html">Inicio</a>
   <a href="demo.html">Demo</a>
@@ -432,31 +633,32 @@
   <section class="hero">
     <div class="max hero-grid">
       <div>
-        <span class="eyebrow glow reveal in">Alex contesta aunque tú no puedas</span>
-        <h1 class="reveal in d1">Si te demoras en contestar,<br><em>podrías perder tu cliente.</em></h1>
-        <p class="lede reveal in d2">Todos los días alguien te escribe por WhatsApp preguntando precio o si hay disponible. Mientras estás ocupado atendiendo el negocio, ese cliente ya le escribió a otro. Alex contesta al toque, resuelve lo básico, y solo te avisa a ti cuando alguien de verdad quiere comprar.</p>
-        <div class="hero-ctas reveal in d3">
+        <span class="label hero-kicker intro" style="--d:0ms"><span class="live-dot" aria-hidden="true"></span>Alex contesta aunque tú no puedas</span>
+        <h1 id="heroTitle">Si te demoras en contestar, <span class="soft">podrías perder tu cliente</span></h1>
+        <p class="lede intro" style="--d:520ms">Todos los días alguien te escribe por WhatsApp preguntando precio o si hay disponible. Mientras estás ocupado atendiendo el negocio, ese cliente ya le escribió a otro. Alex contesta al toque, resuelve lo básico, y solo te avisa a ti cuando alguien de verdad quiere comprar.</p>
+        <div class="hero-ctas intro" style="--d:640ms">
           <a href="#precios" class="btn btn-primary">Ver planes</a>
           <a href="https://wa.me/573181702677" class="btn btn-ghost">Hablar con un asesor</a>
         </div>
-        <div class="proof reveal in d4">
+        <div class="proof intro" style="--d:760ms">
           <div class="proof-item">
-            <div class="proof-num"><span>+1.2k</span></div>
+            <div class="proof-num" data-count="1200" data-prefix="+">+1.200</div>
             <div class="proof-label">Mensajes respondidos al mes</div>
           </div>
           <div class="proof-item">
-            <div class="proof-num">&lt;3<span>s</span></div>
+            <div class="proof-num">&lt;3 s</div>
             <div class="proof-label">Lo que tarda Alex en contestar</div>
           </div>
         </div>
       </div>
 
-      <div class="phone-wrap reveal in d2">
+      <div class="phone-wrap intro-phone">
+        <div class="phone-stage"><div class="phone-float" id="phoneFloat">
         <div class="iphone">
-          <div class="iphone-notch"></div>
+          <div class="iphone-notch"><div class="island-content"><span class="island-av">A</span><span class="island-txt"><span class="island-k">Aviso de Alex</span><span class="island-v" id="islandV">&nbsp;</span></span></div></div>
           <div class="iphone-screen">
             <div class="ios-statusbar">
-              <span>9:41</span>
+              <span id="phoneClock">22:14</span>
               <div class="ios-icons">
                 <svg width="15" height="10" viewBox="0 0 16 10" fill="currentColor"><rect x="0" y="6" width="3" height="4" rx=".5"/><rect x="4.5" y="4" width="3" height="6" rx=".5"/><rect x="9" y="2" width="3" height="8" rx=".5"/><rect x="13" y="0" width="3" height="10" rx=".5"/></svg>
                 <svg width="20" height="10" viewBox="0 0 22 11" fill="none"><rect x="0.5" y="0.5" width="18" height="10" rx="2.5" stroke="currentColor"/><rect x="2" y="2" width="15" height="7" rx="1.5" fill="currentColor"/><rect x="19.5" y="3.5" width="2" height="4" rx="1" fill="currentColor"/></svg>
@@ -465,7 +667,7 @@
 
             <div class="chat-screen" id="chatScreen">
               <div class="wa-header">
-                <svg class="wa-back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                <svg class="wa-back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
                 <div class="wa-avatar" id="waAvatar"></div>
                 <div>
                   <div class="wa-name" id="waName">Colegio San Rafael</div>
@@ -479,19 +681,22 @@
             <div class="wa-inputbar">
               <div class="wa-input-pill">Escribe un mensaje</div>
               <div class="wa-mic">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
               </div>
             </div>
           </div>
         </div>
+        <div class="float-chip" id="chipSpeed" aria-hidden="true"><span class="chip-dot"></span>Alex respondió en <b class="mono" id="chipSec">2 s</b></div>
+        </div></div>
 
-        <div class="phone-tabs" id="phoneTabs">
+        <div class="phone-tabs" id="phoneTabs" role="tablist" aria-label="Ejemplos de negocio">
+          <span class="tab-pill" id="tabPill" aria-hidden="true"><i id="tabProg"></i></span>
           <button class="phone-tab" data-scenario="colegio" type="button">Colegio</button>
           <button class="phone-tab" data-scenario="gimnasio" type="button">Gimnasio</button>
           <button class="phone-tab" data-scenario="tienda" type="button">Tienda</button>
         </div>
 
-        <p class="phone-caption">Le pones el nombre que tú quieras. Este es solo un ejemplo.</p>
+        <p class="phone-caption">Le pones el nombre que tú quieras. Este es solo un ejemplo</p>
       </div>
     </div>
   </section>
@@ -499,24 +704,36 @@
   <section id="alex" class="band">
     <div class="max alex-grid">
       <div class="alex-copy reveal">
-        <span class="eyebrow">¿Quién es Alex?</span>
-        <h2>Alex es quien contesta el WhatsApp cuando tú no puedes.</h2>
-        <p class="lede" style="margin-top:20px;">No es un menú de opciones ni un robot que repite lo mismo. Es un asistente que escribe como alguien de tu negocio: contesta preguntas, muestra el catálogo, resuelve dudas de precio y envío, y en el momento en que un cliente ya quiere comprar, te lo pasa a ti.</p>
-        <ul class="alex-points">
-          <li>Lo entrenas una sola vez con la información de tu negocio</li>
-          <li>Contesta con tu catálogo, tus precios y tu forma de hablar</li>
-          <li>Sabe cuándo ya toca que hables tú directamente</li>
+        <span class="label">¿Quién es Alex?</span>
+        <h2>Alex es quien contesta el WhatsApp cuando tú no puedes</h2>
+        <p class="lede">No es un menú de opciones ni un robot que repite lo mismo. Es un asistente que escribe como alguien de tu negocio: contesta preguntas, muestra el catálogo, resuelve dudas de precio y envío, y en el momento en que un cliente ya quiere comprar, te lo pasa a ti.</p>
+        <ul class="alex-points" data-stagger>
+          <li class="reveal-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lo entrenas una sola vez con la información de tu negocio</li>
+          <li class="reveal-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Contesta con tu catálogo, tus precios y tu forma de hablar</li>
+          <li class="reveal-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sabe cuándo ya toca que hables tú directamente</li>
         </ul>
       </div>
 
-      <div class="alex-visual reveal d2">
-        <div class="alex-badge">
-          <span class="alex-ring r1"></span>
-          <span class="alex-ring r2"></span>
-          <div class="alex-avatar">A</div>
+      <div class="alex-visual reveal d2" aria-label="Ejemplo del aviso que te manda Alex">
+        <div class="handoff">
+          <div class="handoff-head reveal-item" style="--i:0">
+            <span class="handoff-from"><img src="logo.png" alt="" aria-hidden="true">Aviso de Alex</span>
+            <span class="handoff-time mono">22:20</span>
+          </div>
+          <p class="handoff-tag reveal-item" style="--i:6">Quiere comprar</p>
+          <p class="handoff-title reveal-item" style="--i:1">Una mamá quiere conocer el colegio esta semana</p>
+          <dl class="handoff-rows">
+            <div class="reveal-item" style="--i:2"><dt>Negocio</dt><dd>Colegio San Rafael</dd></div>
+            <div class="reveal-item" style="--i:3"><dt>Interés</dt><dd>Cupo en quinto, enero 2027</dd></div>
+            <div class="reveal-item" style="--i:4"><dt>Ya sabe</dt><dd>Matrícula y pensión</dd></div>
+            <div class="reveal-item" style="--i:5"><dt>Contacto</dt><dd class="mono">+57 310 ··· 1937</dd></div>
+          </dl>
+          <div class="handoff-action reveal-item" style="--i:7" aria-hidden="true">
+            Abrir la conversación
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
         </div>
-        <p class="status-line">En línea</p>
-        <p class="alex-caption-sub">24 horas, todos los días</p>
+        <p class="status-line reveal-item" style="--i:8">En línea 24 horas, todos los días</p>
       </div>
     </div>
   </section>
@@ -525,45 +742,112 @@
     <div class="max">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">Lo que de verdad te pasa</span>
-          <h2>Esto le pasa a cualquiera que venda por WhatsApp.</h2>
+          <span class="label">Lo que de verdad te pasa</span>
+          <h2>Esto le pasa a cualquiera que venda por WhatsApp</h2>
         </div>
         <p class="body-sm">No es falta de ganas. Es que no alcanzas a estar pendiente del celular todo el día, todos los días.</p>
       </div>
 
-      <div class="feature-grid reveal">
-        <article class="feature wide">
-          <div class="pain-icon-wrap">
-            <svg class="pain-icon" viewBox="0 0 40 40" aria-hidden="true">
-              <circle cx="20" cy="20" r="16" fill="none" stroke="var(--line-strong)" stroke-width="2"/>
-              <line x1="20" y1="20" x2="20" y2="11" stroke="var(--paper)" stroke-width="2" stroke-linecap="round"/>
-              <line class="clock-hand" x1="20" y1="20" x2="27" y2="20" stroke="var(--glow-bright)" stroke-width="2" stroke-linecap="round"/>
-            </svg>
+      <div class="feature-grid reveal" data-stagger>
+        <article class="feature wide spot">
+          <div class="feature-copy">
+            <h3 class="reveal-item">Contestas tarde y el cliente ya se fue</h3>
+            <p class="reveal-item">Estás con un cliente en el local, manejando, o simplemente comiendo, y el mensaje se queda esperando. Alex contesta apenas llega, de día, de noche, fin de semana o festivo, sin que tengas que soltar lo que estás haciendo.</p>
           </div>
-          <h3>Contestas tarde y el cliente ya se fue</h3>
-          <p>Estás con un cliente en el local, manejando, o simplemente comiendo, y el mensaje se queda esperando. Alex contesta apenas llega, de día, de noche, fin de semana o festivo, sin que tengas que soltar lo que estás haciendo.</p>
+          <div class="viz viz-scene reveal-item" id="vizScene" aria-hidden="true">
+            <div class="viz-head">
+              <span class="acts"><span class="act" data-act="sin">Sin Alex</span><span class="act" data-act="con">Con Alex</span></span>
+              <span class="mono scene-clock" id="sceneClock">22:14</span>
+            </div>
+            <div class="stage">
+              <svg class="scene-svg" viewBox="0 0 480 220">
+                <line class="floor" x1="0" y1="204" x2="480" y2="204"/>
+
+                <!-- el dueño, dormido en el mostrador -->
+                <g class="owner">
+                  <g class="stroke">
+                    <line x1="44" y1="172" x2="76" y2="172"/>
+                    <line x1="48" y1="172" x2="48" y2="204"/>
+                    <line x1="72" y1="172" x2="72" y2="204"/>
+                    <path d="M60 170 L92 140"/>
+                    <path d="M60 172 L84 182 L84 204"/>
+                    <path class="owner-arm" d="M90 142 L142 150"/>
+                  </g>
+                  <g class="owner-head">
+                    <circle class="head" cx="108" cy="128" r="20"/>
+                    <g class="ink-stroke eyes-closed"><path d="M99 127 q4 3 8 0"/><path d="M111 127 q4 3 8 0"/></g>
+                    <g class="ink eyes-open"><circle cx="103" cy="125" r="2.2"/><circle cx="115" cy="125" r="2.2"/></g>
+                  </g>
+                  <g class="zz"><text x="130" y="104">z</text><text x="142" y="90">z</text></g>
+                </g>
+                <g class="stroke desk">
+                  <line x1="24" y1="152" x2="200" y2="152"/>
+                  <line x1="184" y1="152" x2="184" y2="204"/>
+                </g>
+                <rect class="desk-phone" x="150" y="144" width="24" height="7" rx="2"/>
+                <circle class="phone-ring" cx="162" cy="147" r="10"/>
+
+                <!-- Alex -->
+                <g class="alex">
+                  <g class="stroke">
+                    <line x1="252" y1="112" x2="252" y2="160"/>
+                    <path d="M252 160 L240 204"/><path d="M252 160 L264 204"/>
+                    <path d="M252 124 L236 146"/>
+                    <path class="alex-wave" d="M252 124 L270 112 L276 94"/>
+                  </g>
+                  <circle class="head alex-head" cx="252" cy="90" r="20"/>
+                  <g class="ink"><circle cx="245" cy="88" r="2.2"/><circle cx="259" cy="88" r="2.2"/></g>
+                  <path class="ink-stroke" d="M245 97 q7 6 14 0"/>
+                </g>
+
+                <!-- el cliente -->
+                <circle class="ghost" cx="392" cy="90" r="20"/>
+                <g class="client">
+                  <g class="stroke">
+                    <line x1="392" y1="112" x2="392" y2="160"/>
+                    <line class="leg leg-a" x1="392" y1="160" x2="380" y2="204"/>
+                    <line class="leg leg-b" x1="392" y1="160" x2="404" y2="204"/>
+                    <path d="M392 124 L408 146"/>
+                    <path d="M392 124 L374 130 L370 116"/>
+                  </g>
+                  <rect class="client-phone" x="364" y="102" width="11" height="17" rx="2"/>
+                  <circle class="head" cx="392" cy="90" r="20"/>
+                  <g class="ink"><circle cx="385" cy="88" r="2.2"/><circle cx="399" cy="88" r="2.2"/></g>
+                  <path class="ink-stroke mouth m-neutral" d="M386 98 h12"/>
+                  <path class="ink-stroke mouth m-sad" d="M386 100 q6 -5 12 0"/>
+                  <path class="ink-stroke mouth m-happy" d="M385 97 q7 6 14 0"/>
+                </g>
+              </svg>
+
+              <span class="sb sb-client" id="sbClient">¿Tienen cupo para enero?</span>
+              <span class="sb sb-alex">Sí, hay cupo. ¿Quieres venir a conocernos?</span>
+              <span class="sb sb-owner">¡Hola! Sí hay cupo</span>
+              <span class="tag-3s mono">3 s</span>
+            </div>
+            <p class="scene-caption" id="sceneCaption">&nbsp;</p>
+          </div>
         </article>
-        <article class="feature">
-          <div class="pain-icon-wrap">
-            <svg class="pain-icon" viewBox="0 0 40 40" aria-hidden="true">
-              <circle class="pulse-dot dot1" cx="9" cy="20" r="3.5" fill="var(--glow-bright)"/>
-              <circle class="pulse-dot dot2" cx="20" cy="20" r="3.5" fill="var(--glow-bright)"/>
-              <circle class="pulse-dot dot3" cx="31" cy="20" r="3.5" fill="var(--glow-bright)"/>
-            </svg>
+        <article class="feature spot">
+          <div class="viz viz-repeat reveal-item" id="vizRepeat" aria-hidden="true">
+            <div class="viz-head"><span>Respondidas por Alex</span><span class="mono" id="repCount">0</span></div>
+            <div class="rep-feed" id="repFeed"></div>
           </div>
-          <h3>Te preguntan lo mismo mil veces</h3>
-          <p>Precio, si hay disponible, si hacen envíos. Alex ya se sabe las respuestas y las da sin que tengas que repetirlas tú otra vez.</p>
+          <h3 class="reveal-item">Te preguntan lo mismo mil veces</h3>
+          <p class="reveal-item">Precio, si hay disponible, si hacen envíos. Alex ya se sabe las respuestas y las da sin que tengas que repetirlas tú otra vez.</p>
         </article>
-        <article class="feature">
-          <div class="pain-icon-wrap">
-            <svg class="pain-icon" viewBox="0 0 40 40" aria-hidden="true">
-              <rect class="priority-bar bar1" x="4" y="10" width="26" height="4" rx="2" fill="var(--glow-bright)"/>
-              <rect x="4" y="18" width="18" height="4" rx="2" fill="var(--line-strong)"/>
-              <rect x="4" y="26" width="12" height="4" rx="2" fill="var(--line-strong)"/>
-            </svg>
+        <article class="feature spot">
+          <div class="viz viz-sort reveal-item" id="vizSort" aria-hidden="true">
+            <div class="viz-head"><span>Quién escribió hoy</span><span class="sort-status" id="sortStatus">Leyendo</span></div>
+            <div class="sort-list">
+              <span class="sort-scan"></span>
+              <div class="sort-row" data-start="0" data-end="2"><span class="s-dot"></span><span class="s-name">Camila</span><span class="s-tag">Solo mirando</span></div>
+              <div class="sort-row" data-start="1" data-end="1"><span class="s-dot"></span><span class="s-name">Andrés</span><span class="s-tag">Preguntó el precio</span></div>
+              <div class="sort-row hot-row" data-start="2" data-end="0"><span class="s-dot"></span><span class="s-name">Laura</span><span class="s-tag">Quiere comprar</span></div>
+              <div class="sort-row" data-start="3" data-end="3"><span class="s-dot"></span><span class="s-name">Jorge</span><span class="s-tag">Solo mirando</span></div>
+            </div>
           </div>
-          <h3>No sabes a quién llamar primero</h3>
-          <p>No todos los que escriben van en serio. Alex distingue al que solo está mirando del que ya quiere comprar, y te avisa primero por el que importa.</p>
+          <h3 class="reveal-item">No sabes a quién llamar primero</h3>
+          <p class="reveal-item">No todos los que escriben van en serio. Alex distingue al que solo está mirando del que ya quiere comprar, y te avisa primero por el que importa.</p>
         </article>
       </div>
     </div>
@@ -573,73 +857,74 @@
     <div class="max">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">Sin letra chiquita</span>
+          <span class="label">Sin letra chiquita</span>
           <h2>Precios claros, resultados desde la primera semana</h2>
         </div>
         <a href="https://wa.me/573181702677" class="btn btn-ghost">Preguntar por WhatsApp</a>
       </div>
 
-      <div class="pricing-grid reveal">
-        <article class="plan">
-          <h3>Starter</h3>
+      <div class="pricing-grid reveal" data-stagger>
+        <article class="plan spot reveal-item">
+          <div class="plan-top"><h3>Starter</h3></div>
           <p class="plan-desc">Para negocios que quieren dejar de perder ventas por no contestar a tiempo.</p>
           <div class="plan-price">
             <div class="plan-old-row">
               <span class="plan-strike">$180.000</span>
-              <span class="offer-badge">Precio pionero · −44%</span>
+              <span class="offer-badge">Precio pionero, −44 %</span>
             </div>
-            <div class="plan-price-row"><span class="amt">$100.000</span><span class="per">COP / mes</span></div>
+            <div class="plan-price-row"><span class="amt">$100.000</span><span class="per">COP al mes</span></div>
           </div>
           <div class="plan-channels">
-            <span class="ch-chip"><svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.25 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>Solo WhatsApp</span>
+            <span class="ch-chip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>Solo WhatsApp</span>
           </div>
           <ul class="plan-list">
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Contesta al toque, 24 horas, todos los días</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Se entrena con tu negocio: tu tono, tus productos, cómo vendes tú</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Califica quién va en serio y quién solo pregunta</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Te avisa cuando alguien quiere agendar una cita</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Atención de PQRS y flujo de cierre de venta</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Notificaciones por correo y acceso a la plataforma de Auren</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Tu mismo WhatsApp Business, sin riesgo de bloqueo</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Contesta al toque, 24 horas, todos los días</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Se entrena con tu negocio: tu tono, tus productos, cómo vendes tú</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Califica quién va en serio y quién solo pregunta</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Te avisa cuando alguien quiere agendar una cita</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Atención de PQRS y flujo de cierre de venta</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Notificaciones por correo y acceso a la plataforma de Auren</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tu mismo WhatsApp Business, sin riesgo de bloqueo</li>
           </ul>
-          <a href="https://wa.me/573181702677?text=Hola,%20quiero%20m%C3%A1s%20info%20del%20plan%20Starter" class="btn btn-primary btn-block">Hablar por WhatsApp</a>
+          <a href="https://wa.me/573181702677?text=Hola,%20quiero%20m%C3%A1s%20info%20del%20plan%20Starter" class="btn btn-ghost btn-block">Hablar por WhatsApp</a>
         </article>
 
-        <article class="plan featured">
-          <span class="plan-badge">El que más eligen</span>
-          <h3>Multiplataforma</h3>
+        <article class="plan featured spot reveal-item">
+          <div class="plan-top"><h3>Multiplataforma</h3><span class="plan-badge">El que más eligen</span></div>
           <p class="plan-desc">Para negocios que atienden por WhatsApp, Instagram y Facebook a la vez.</p>
-          <div class="plan-price"><div class="plan-price-row" style="margin-top:0"><span class="amt">$300.000</span><span class="per">COP / mes</span></div></div>
+          <div class="plan-price">
+            <div class="plan-old-row"><span class="plan-strike" style="visibility:hidden">—</span></div>
+            <div class="plan-price-row"><span class="amt">$300.000</span><span class="per">COP al mes</span></div>
+          </div>
           <div class="plan-channels">
-            <span class="ch-chip"><svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.25 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>WhatsApp</span>
-            <span class="ch-chip"><svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.1" fill="#E1306C" stroke="none"/></svg>Instagram</span>
-            <span class="ch-chip"><svg viewBox="0 0 24 24" fill="#0084FF" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.19.16.14.26.35.27.57l.05 1.78c.02.57.6.94 1.12.71l1.99-.88a.9.9 0 0 1 .6-.04c1.04.29 2.16.44 3.31.44 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm6 7.46l-2.93 4.65c-.47.74-1.47.93-2.18.41l-2.33-1.75a.6.6 0 0 0-.72 0l-3.15 2.39c-.42.32-.97-.18-.69-.63l2.93-4.65c.47-.74 1.47-.93 2.18-.41l2.33 1.75a.6.6 0 0 0 .72 0l3.15-2.39c.42-.32.97.18.69.63z"/></svg>Messenger</span>
+            <span class="ch-chip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>WhatsApp</span>
+            <span class="ch-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</span>
+            <span class="ch-chip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.19.16.14.26.35.27.57l.05 1.78c.02.57.6.94 1.12.71l1.99-.88a.9.9 0 0 1 .6-.04c1.04.29 2.16.44 3.31.44 5.64 0 10-4.13 10-9.7S17.64 2 12 2z"/></svg>Messenger</span>
           </div>
           <ul class="plan-list">
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Todo lo de Starter, en los 3 canales a la vez</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Atención 24/7 en WhatsApp, Instagram y Facebook Messenger</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Calificación de clientes y notificación de intención de cita</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Atención de PQRS y flujo de cierre de venta</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Notificaciones por correo</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Acceso a la plataforma de Auren</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Todo lo de Starter, en los 3 canales a la vez</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Atención 24/7 en WhatsApp, Instagram y Facebook Messenger</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Calificación de clientes y notificación de intención de cita</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Atención de PQRS y flujo de cierre de venta</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Notificaciones por correo</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Acceso a la plataforma de Auren</li>
           </ul>
           <a href="https://wa.me/573181702677?text=Hola,%20quiero%20m%C3%A1s%20info%20del%20plan%20Multiplataforma" class="btn btn-primary btn-block">Hablar por WhatsApp</a>
         </article>
 
-        <article class="plan">
-          <span class="plan-badge muted">En construcción</span>
-          <h3>Business</h3>
+        <article class="plan spot reveal-item">
+          <div class="plan-top"><h3>Business</h3><span class="plan-badge">En construcción</span></div>
           <p class="plan-desc">Para negocios que además necesitan operar pagos y una agenda real de citas.</p>
           <div class="plan-channels">
-            <span class="ch-chip"><svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.25 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>WhatsApp</span>
-            <span class="ch-chip"><svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.1" fill="#E1306C" stroke="none"/></svg>Instagram</span>
-            <span class="ch-chip"><svg viewBox="0 0 24 24" fill="#0084FF" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.19.16.14.26.35.27.57l.05 1.78c.02.57.6.94 1.12.71l1.99-.88a.9.9 0 0 1 .6-.04c1.04.29 2.16.44 3.31.44 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm6 7.46l-2.93 4.65c-.47.74-1.47.93-2.18.41l-2.33-1.75a.6.6 0 0 0-.72 0l-3.15 2.39c-.42.32-.97-.18-.69-.63l2.93-4.65c.47-.74 1.47-.93 2.18-.41l2.33 1.75a.6.6 0 0 0 .72 0l3.15-2.39c.42-.32.97.18.69.63z"/></svg>Messenger</span>
+            <span class="ch-chip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>WhatsApp</span>
+            <span class="ch-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</span>
+            <span class="ch-chip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.19.16.14.26.35.27.57l.05 1.78c.02.57.6.94 1.12.71l1.99-.88a.9.9 0 0 1 .6-.04c1.04.29 2.16.44 3.31.44 5.64 0 10-4.13 10-9.7S17.64 2 12 2z"/></svg>Messenger</span>
           </div>
           <ul class="plan-list">
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Todo lo de Multiplataforma, en los 3 canales</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Recepción de fotos de comprobantes de transferencia</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Envío de archivos a tus clientes</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9c4ff" stroke-width="2.5" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Agendamiento real de citas, con calendario</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Todo lo de Multiplataforma, en los 3 canales</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Recepción de fotos de comprobantes de transferencia</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Envío de archivos a tus clientes</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Agendamiento real de citas, con calendario</li>
           </ul>
           <button class="btn btn-ghost btn-block" type="button" disabled>Próximamente</button>
         </article>
@@ -649,16 +934,16 @@
 
   <section class="band alt">
     <div class="max">
-      <div class="trust-strip reveal">
-        <div class="trust-item">
+      <div class="trust-strip reveal" data-stagger>
+        <div class="trust-item reveal-item">
           <h3>Es tu WhatsApp de siempre</h3>
           <p>El mismo número, el oficial de Meta. No cambias de canal ni arriesgas que te lo bloqueen.</p>
         </div>
-        <div class="trust-item">
+        <div class="trust-item reveal-item">
           <h3>Habla como una persona</h3>
           <p>Aprende tu catálogo, tus precios y tu forma de hablar. No suena a contestador automático.</p>
         </div>
-        <div class="trust-item">
+        <div class="trust-item reveal-item">
           <h3>Queda listo esta semana</h3>
           <p>No es un proyecto de meses. Lo conectamos, le enseñamos tu negocio, y empieza a contestar.</p>
         </div>
@@ -669,7 +954,7 @@
 
 <footer>
   <div class="max footer-row">
-    <span class="footer-brand">AUREN AI</span>
+    <span class="footer-brand">Auren AI</span>
     <div class="footer-links">
       <a href="demo.html">Demo</a>
       <a href="privacidad.html#politica-privacidad">Privacidad</a>
@@ -684,9 +969,63 @@
 </footer>
 
 <script>
-  // page transition: fade the whole page in on load/back-forward, and
-  // fade out before following internal links so navigation feels continuous
-  function showPage(){ document.body.classList.remove('page-leaving'); document.body.classList.add('page-ready'); }
+  // transición de página: fundido al cargar y antes de seguir enlaces internos
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // titular del hero partido en palabras para la entrada escalonada
+  (function splitHeroWords(){
+    var h1 = document.getElementById('heroTitle');
+    var w = 0;
+    function wrap(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(child){
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function(part){
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var span = document.createElement('span');
+            span.className = 'h-word';
+            span.style.setProperty('--w', w++);
+            span.textContent = part;
+            frag.appendChild(span);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1) {
+          wrap(child);
+        }
+      });
+    }
+    h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+    wrap(h1);
+  })();
+
+  // cifras que cuentan hasta su valor
+  function countUp(el){
+    var target = parseInt(el.dataset.count, 10), prefix = el.dataset.prefix || '';
+    if (reduceMotion) return;
+    var dur = 1400, t0 = null;
+    function frame(t){
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + Math.round(target * eased).toLocaleString('es-CO');
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    el.textContent = prefix + '0';
+    requestAnimationFrame(frame);
+  }
+
+  var heroStarted = false;
+  function startHero(){
+    if (heroStarted) return;
+    heroStarted = true;
+    document.body.classList.add('hero-in');
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      if (!reduceMotion) el.textContent = (el.dataset.prefix || '') + '0';
+      setTimeout(function(){ countUp(el); }, 800);
+    });
+  }
+
+  function showPage(){ document.body.classList.remove('page-leaving'); document.body.classList.add('page-ready'); startHero(); }
   window.addEventListener('pageshow', showPage);
   requestAnimationFrame(showPage);
 
@@ -700,16 +1039,16 @@
     e.preventDefault();
     document.body.classList.remove('page-ready');
     document.body.classList.add('page-leaving');
-    setTimeout(function(){ window.location.href = href; }, 260);
+    setTimeout(function(){ window.location.href = href; }, 220);
   });
 
-  // nav blur on scroll
+  // barra de navegación con fondo al hacer scroll
   var nav = document.getElementById('nav');
-  window.addEventListener('scroll', function(){
-    nav.classList.toggle('scrolled', window.scrollY > 12);
-  }, { passive:true });
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 12); }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
 
-  // mobile menu
+  // menú móvil
   var burger = document.getElementById('burger');
   var panel = document.getElementById('mobilePanel');
   var mobileBackdrop = document.getElementById('mobileBackdrop');
@@ -734,7 +1073,23 @@
     a.addEventListener('click', closeMobileMenu);
   });
 
-  // scroll reveal
+  // orden de aparición: cada hijo directo de un grupo recibe su índice
+  document.querySelectorAll('[data-stagger]').forEach(function(group){
+    Array.prototype.forEach.call(group.children, function(child, i){
+      if (!child.style.getPropertyValue('--i')) child.style.setProperty('--i', i);
+    });
+  });
+
+  // foco de luz que sigue el cursor en tarjetas
+  document.querySelectorAll('.spot').forEach(function(card){
+    card.addEventListener('pointermove', function(e){
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // aparición al hacer scroll
   var targets = document.querySelectorAll('.reveal:not(.in)');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(entries){
@@ -750,96 +1105,510 @@
     targets.forEach(function(t){ t.classList.add('in'); });
   }
 
-  // hero chat scenarios
+  // ===== visuales de los dolores =====
+  var EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, reduceMotion ? 0 : ms); }); }
+  function play(el, frames, dur, easing){
+    return el.animate(frames, { duration: reduceMotion ? 1 : dur, easing: easing || EASE_OUT, fill: 'forwards' });
+  }
+  function resetAnims(root){
+    root.querySelectorAll('*').forEach(function(n){ n.getAnimations().forEach(function(a){ a.cancel(); }); });
+    root.getAnimations().forEach(function(a){ a.cancel(); });
+  }
+  // corre una secuencia en bucle mientras el visual está en pantalla; con movimiento reducido, una sola vez hasta el final
+  function loopWhileVisible(el, run){
+    var session = 0, visible = false;
+    function start(){
+      var me = ++session;
+      var alive = function(){ return visible && me === session; };
+      (async function(){
+        while (alive()) { await run(alive); if (reduceMotion) return; }
+      })();
+    }
+    new IntersectionObserver(function(entries){
+      var on = entries[0].isIntersecting;
+      if (on && !visible) { visible = true; start(); }
+      else if (!on && visible && !reduceMotion) { visible = false; session++; }
+    }, { threshold: .35 }).observe(el);
+  }
+  function fmtClock(min){
+    min = ((min % 1440) + 1440) % 1440;
+    var h = Math.floor(min / 60), m = min % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+
+  // 4a. la escena en dos actos: sin Alex el cliente se cansa y se va; con Alex recibe respuesta en 3 s
+  (function(){
+    var viz = document.getElementById('vizScene');
+    var $ = function(s){ return viz.querySelector(s); };
+    var svg = $('.scene-svg');
+    var clock = document.getElementById('sceneClock');
+    var caption = document.getElementById('sceneCaption');
+    var sbClient = document.getElementById('sbClient');
+    var acts = viz.querySelectorAll('.act');
+    var BUBBLE_IN = [{ opacity:0, transform:'translateY(6px) scale(.94)' }, { opacity:1, transform:'none' }];
+    var OUT = [{ opacity:1 }, { opacity:0 }];
+    var POP = [{ transform:'scale(0)' }, { transform:'scale(1.08)', offset:.6 }, { transform:'scale(1)' }];
+
+    function setAct(name){ acts.forEach(function(a){ a.classList.toggle('on', a.dataset.act === name); }); }
+    function say(el, text){ if (text) el.textContent = text; return play(el, BUBBLE_IN, 320); }
+    function mouth(name){
+      ['neutral', 'sad', 'happy'].forEach(function(m){
+        play($('.m-' + m), [{ opacity: getComputedStyle($('.m-' + m)).opacity }, { opacity: m === name ? 1 : 0 }], 200);
+      });
+    }
+    function setCaption(text, alex){
+      caption.classList.toggle('alex', !!alex);
+      caption.textContent = text;
+      play(caption, [{ opacity:0, transform:'translateY(4px)' }, { opacity:1, transform:'none' }], 360);
+    }
+    function runClock(fromMin, toMin, dur, alive){
+      var t0 = performance.now();
+      return new Promise(function(done){
+        (function tick(now){
+          if (!alive()) return done();
+          var p = reduceMotion ? 1 : Math.min((now - t0) / dur, 1);
+          var e = 1 - Math.pow(1 - p, 2);
+          clock.textContent = fmtClock(fromMin + Math.round((toMin - fromMin) * e));
+          if (p < 1) requestAnimationFrame(tick); else done();
+        })(t0);
+      });
+    }
+    function ringPhone(){
+      play($('.desk-phone'), [{ fill:'var(--raised-2)' }, { fill:'var(--text)' }], 200);
+      play($('.phone-ring'), [{ opacity:.8, transform:'scale(.4)' }, { opacity:0, transform:'scale(1.6)' }], 700);
+    }
+    function reset(){
+      resetAnims(viz);
+      svg.classList.add('sleeping');
+      clock.textContent = '22:14';
+      caption.textContent = ' ';
+      sbClient.textContent = '¿Tienen cupo para enero?';
+    }
+    var T = 22 * 60 + 14;
+
+    async function actSin(alive){
+      reset(); setAct('sin');
+      await wait(500); if (!alive()) return;
+      say(sbClient); ringPhone();
+      await wait(900); if (!alive()) return;
+
+      // nadie contesta: el reloj corre y el cliente se impacienta
+      setCaption('Nadie contesta…');
+      runClock(T, T + 47, 2200, alive);
+      await wait(1100); if (!alive()) return;
+      mouth('sad');
+      await wait(1100); if (!alive()) return;
+      await play(sbClient, OUT, 200).finished;
+      say(sbClient, 'Bueno, pregunto en otro lado');
+      await wait(1300); if (!alive()) return;
+
+      // se va
+      play(sbClient, OUT, 250);
+      play($('.client'), [{ transform:'translateX(0)', opacity:1 }, { transform:'translateX(70px)', opacity:1, offset:.7 }, { transform:'translateX(110px)', opacity:0 }], 1500, 'cubic-bezier(.4,0,.6,1)');
+      play($('.leg-a'), [{ transform:'rotate(0)' }, { transform:'rotate(16deg)' }, { transform:'rotate(-16deg)' }, { transform:'rotate(16deg)' }, { transform:'rotate(0)' }], 1500, 'linear');
+      play($('.leg-b'), [{ transform:'rotate(0)' }, { transform:'rotate(-16deg)' }, { transform:'rotate(16deg)' }, { transform:'rotate(-16deg)' }, { transform:'rotate(0)' }], 1500, 'linear');
+      play($('.ghost'), [{ opacity:0 }, { opacity:.6 }], 600);
+      await wait(1600); if (!alive()) return;
+
+      // amanece: el dueño contesta cuando ya no hay nadie
+      await runClock(T + 47, 7 * 60 + 30 + 1440, 900, alive); if (!alive()) return;
+      svg.classList.remove('sleeping');
+      play($('.owner-head'), [{ transform:'rotate(-14deg) translateY(4px)' }, { transform:'rotate(0) translateY(-6px)' }], 500);
+      play($('.eyes-closed'), OUT, 150);
+      play($('.eyes-open'), [{ opacity:0 }, { opacity:1 }], 150);
+      await wait(500); if (!alive()) return;
+      say($('.sb-owner'));
+      await wait(700); if (!alive()) return;
+      setCaption('Respondes a las 07:30. Ya le escribió a otro');
+      await wait(3000);
+    }
+
+    async function actCon(alive){
+      reset(); setAct('con');
+      await wait(500); if (!alive()) return;
+      say(sbClient); ringPhone();
+      await wait(700); if (!alive()) return;
+
+      // Alex aparece y contesta mientras el dueño sigue dormido
+      play($('.alex'), POP, 480);
+      await wait(380); if (!alive()) return;
+      play($('.alex-wave'), [{ transform:'rotate(0)' }, { transform:'rotate(-18deg)' }, { transform:'rotate(8deg)' }, { transform:'rotate(0)' }], 700);
+      say($('.sb-alex'));
+      play($('.tag-3s'), [{ opacity:0 }, { opacity:1 }], 300);
+      setCaption('Alex contesta en 3 s mientras tú descansas', true);
+      await wait(1100); if (!alive()) return;
+
+      mouth('happy');
+      await play(sbClient, OUT, 200).finished;
+      say(sbClient, '¡Perfecto! Voy el jueves');
+      await wait(3600);
+    }
+
+    loopWhileVisible(viz, async function(alive){
+      if (reduceMotion) { await actCon(alive); return; }
+      await actSin(alive); if (!alive()) return;
+      await play($('.stage'), OUT, 350).finished; if (!alive()) return;
+      await actCon(alive); if (!alive()) return;
+      await play($('.stage'), OUT, 350).finished;
+    });
+  })();
+
+  // 4b. la misma pregunta, dicha de mil formas, con la misma respuesta al instante
+  (function(){
+    var viz = document.getElementById('vizRepeat');
+    var feed = document.getElementById('repFeed');
+    var count = document.getElementById('repCount');
+    var pairs = [
+      ['¿Cuánto valen las botas?', '$139.000, envío $8.000'],
+      ['¿Hay en talla 38?', 'Sí, queda 1 par en 38'],
+      ['¿Hacen envíos?', 'Sí, en Bogotá llega mañana'],
+      ['Precio?', '$139.000, envío $8.000'],
+      ['¿Todavía hay disponibles?', 'Sí, queda 1 par en 38'],
+      ['¿Envían a domicilio?', 'Sí, en Bogotá llega mañana'],
+      ['Info del precio porfa', '$139.000, envío $8.000']
+    ];
+    function bubble(cls, text){
+      var b = document.createElement('div');
+      b.className = cls; b.textContent = text;
+      feed.appendChild(b);
+      play(b, [{ opacity:0, transform:'translateY(8px) scale(.97)' }, { opacity:1, transform:'none' }], 320);
+      while (feed.children.length > 10) feed.removeChild(feed.firstChild);
+    }
+    var n = 0, i = 0;
+    loopWhileVisible(viz, async function(alive){
+      if (reduceMotion) {
+        feed.innerHTML = '';
+        pairs.slice(0, 3).forEach(function(p){ bubble('rep-q', p[0]); bubble('rep-a', p[1]); });
+        count.textContent = '3';
+        return;
+      }
+      var p = pairs[i % pairs.length]; i++;
+      bubble('rep-q', p[0]);
+      await wait(550); if (!alive()) return;
+      bubble('rep-a', p[1]);
+      count.textContent = String(++n);
+      await wait(1100);
+    });
+  })();
+
+  // 4c. Alex lee cada contacto, lo etiqueta y sube primero al que quiere comprar
+  (function(){
+    var viz = document.getElementById('vizSort');
+    var rows = Array.prototype.slice.call(viz.querySelectorAll('.sort-row'));
+    var scan = viz.querySelector('.sort-scan');
+    var status = document.getElementById('sortStatus');
+    function setPos(row, key, animate){
+      row.classList.toggle('no-anim', !animate || reduceMotion);
+      row.style.setProperty('--pos', row.dataset[key]);
+    }
+    rows.forEach(function(r){ setPos(r, 'start', false); });
+    loopWhileVisible(viz, async function(alive){
+      rows.forEach(function(r){ r.classList.remove('seen', 'hot', 'dim'); setPos(r, 'start', false); });
+      scan.style.transition = 'none'; scan.style.opacity = 0; scan.style.transform = 'translateY(0)';
+      status.textContent = 'Leyendo'; status.classList.remove('done');
+      void viz.offsetWidth;
+      scan.style.transition = '';
+      await wait(400); if (!alive()) return;
+
+      // lee uno por uno
+      scan.style.opacity = 1;
+      for (var k = 0; k < rows.length; k++) {
+        scan.style.transform = 'translateY(' + (k * 44) + 'px)';
+        await wait(380); if (!alive()) return;
+        rows.filter(function(r){ return +r.dataset.start === k; })[0].classList.add('seen');
+        await wait(220); if (!alive()) return;
+      }
+      scan.style.opacity = 0;
+      await wait(300); if (!alive()) return;
+
+      // ordena: primero el que quiere comprar
+      rows.forEach(function(r){
+        setPos(r, 'end', true);
+        if (r.classList.contains('hot-row')) r.classList.add('hot');
+        else if (+r.dataset.end > 1) r.classList.add('dim');
+      });
+      status.textContent = 'Te avisa por Laura'; status.classList.add('done');
+      await wait(3400); if (!alive()) return;
+      rows.forEach(function(r){ r.classList.remove('seen'); });
+      await wait(400);
+    });
+  })();
+
+  // conversaciones de ejemplo en el teléfono.
+  // Cada una pasa a una hora en la que el dueño normalmente no contesta.
   var scenarios = {
     colegio: {
       name: 'Colegio San Rafael',
-      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 8l11 5 9-4.09V17h2V8L12 3Zm0 7.83L4.24 8 12 4.87 19.76 8 12 10.83ZM5 10.18V15c0 .55 3.13 3 7 3s7-2.45 7-3v-4.82l-7 3.18-7-3.18Z"/></svg>',
+      start: '22:14',
+      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>',
       messages: [
         ['in', 'Buenas! Quería preguntar por cupos para quinto de primaria para el otro año'],
-        ['out', '¡Hola! Con gusto 😊 Sí tenemos cupos para quinto en 2027. ¿Es para niño o niña?'],
+        ['out', '¡Hola! Con gusto. Sí tenemos cupos para quinto en 2027. ¿Es para niño o niña?'],
         ['in', 'Para mi hija, tiene 10 años'],
         ['out', 'Perfecto. Manejamos jornada única de 7 a 2, colegio bilingüe. ¿Te cuento de matrícula y pensión?'],
         ['in', 'Sí porfa, y si hay cupo para empezar en enero'],
-        ['out', 'Claro. Matrícula: $850.000. Pensión: $420.000 al mes. Y sí, hay cupo para enero 2027 🙌'],
+        ['out', 'Claro. Matrícula: $850.000. Pensión: $420.000 al mes. Y sí, hay cupo para enero de 2027'],
         ['in', 'Me interesa, ¿puedo ir a conocer el colegio esta semana?']
       ]
     },
     gimnasio: {
       name: 'Gimnasio PowerFit',
-      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="10" width="3" height="4" rx="1"/><rect x="5" y="8" width="2" height="8" rx="1"/><rect x="7" y="11" width="10" height="2"/><rect x="17" y="8" width="2" height="8" rx="1"/><rect x="20" y="10" width="3" height="4" rx="1"/></svg>',
+      start: '05:48',
+      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10"/><path d="M18 7v10"/><path d="M3 10v4"/><path d="M21 10v4"/><path d="M6 12h12"/></svg>',
       messages: [
         ['in', 'Hola, ¿cuánto vale la mensualidad y si tienen clase de spinning?'],
-        ['out', '¡Hola! 💪 La mensualidad está en $89.000 e incluye todas las clases grupales, spinning incluido. ¿Ya conoces el gym o sería tu primera vez?'],
+        ['out', '¡Hola! La mensualidad está en $89.000 e incluye todas las clases grupales, spinning incluido. ¿Ya conoces el gym o sería tu primera vez?'],
         ['in', 'Primera vez, ¿tienen alguna clase de prueba?'],
         ['out', 'Sí, el primer día es gratis para que pruebes. ¿Qué día te queda mejor?'],
         ['in', 'Mañana en la tarde, como a las 6'],
-        ['out', 'Perfecto, a esa hora hay spinning y funcional. Te separo el cupo para mañana a las 6pm 🙌'],
+        ['out', 'Perfecto, a esa hora hay spinning y funcional. Te separo el cupo para mañana a las 6 p. m.'],
         ['in', 'Genial, ahí estaré. ¿Qué debo llevar?']
       ]
     },
     tienda: {
       name: 'Calzado Andina',
-      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+      start: '23:41',
+      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
       messages: [
         ['in', 'Hola, ¿tienen las botas que publicaron en talla 38?'],
-        ['out', '¡Hola! Sí, nos queda 1 par en talla 38 👟 ¿Te las envío o las recoges en el local?'],
+        ['out', '¡Hola! Sí, nos queda 1 par en talla 38. ¿Te las envío o las recoges en el local?'],
         ['in', 'A domicilio, ¿cuánto cuesta el envío?'],
-        ['out', 'Dentro de Bogotá el envío cuesta $8.000 y llega mañana. Las botas están en $139.000.'],
+        ['out', 'Dentro de Bogotá el envío cuesta $8.000 y llega mañana. Las botas están en $139.000'],
         ['in', 'Dale, las quiero. ¿Cómo hago el pago?'],
-        ['out', 'Te paso el link de pago seguro. En cuanto confirmes, las despachamos hoy mismo 🙌'],
+        ['out', 'Te paso el link de pago seguro. En cuanto confirmes, las despachamos mañana a primera hora'],
         ['in', 'Perfecto, ya te confirmo']
       ]
     }
   };
 
-  var phoneBody = document.getElementById('phoneBody');
-  var chatScreen = document.getElementById('chatScreen');
-  var waName = document.getElementById('waName');
-  var waAvatar = document.getElementById('waAvatar');
-  var tabs = document.querySelectorAll('.phone-tab');
-  var loopTimer = null;
-  var STEP = 1.2, START = 0.3, SETTLE = 3.5;
+  var TICKS = '<svg width="14" height="10" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 6 3 3 6-7"/><path d="m7 8 1 1 6-7"/></svg>';
 
-  function renderScenario(key){
-    var s = scenarios[key];
-    var html = '';
-    s.messages.forEach(function(m, i){
-      html += '<div class="bubble ' + m[0] + '" style="animation-delay:' + (START + i * STEP).toFixed(1) + 's">' + m[1] + '</div>';
-    });
-    html += '<div class="typing" style="animation-delay:' + (START + s.messages.length * STEP).toFixed(1) + 's"><i></i><i></i><i></i></div>';
-    phoneBody.innerHTML = html;
-    if (loopTimer) clearInterval(loopTimer);
-    var duration = (START + s.messages.length * STEP + SETTLE) * 1000;
-    loopTimer = setInterval(function(){ renderScenario(key); }, duration);
+  function addMinutes(hhmm, mins){
+    var p = hhmm.split(':'), t = (parseInt(p[0], 10) * 60 + parseInt(p[1], 10) + mins) % 1440;
+    var h = Math.floor(t / 60), m = t % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
   }
 
-  // switching a pill: fade the screen out, swap identity with an immediate
-  // "escribiendo..." cue, then fade back in with the new conversation
-  function playScenario(key){
+  var NOTICE = {
+    colegio: 'Quiere visitar el colegio esta semana',
+    gimnasio: 'Viene mañana a las 6 p. m. a probar',
+    tienda: 'Lista para pagar las botas talla 38'
+  };
+  var ORDER = ['colegio', 'gimnasio', 'tienda'];
+  var SPRING = 'cubic-bezier(.34,1.4,.64,1)', SMOOTH = 'cubic-bezier(.22,1,.36,1)';
+
+  var phoneBody = document.getElementById('phoneBody');
+  var iphone = document.querySelector('.iphone');
+  var waName = document.getElementById('waName');
+  var waAvatar = document.getElementById('waAvatar');
+  var waMeta = waName.parentNode;
+  var phoneClock = document.getElementById('phoneClock');
+  var islandV = document.getElementById('islandV');
+  var chip = document.getElementById('chipSpeed'), chipSec = document.getElementById('chipSec'), chipTimer = null;
+  var tabsWrap = document.getElementById('phoneTabs');
+  var tabs = document.querySelectorAll('.phone-tab');
+  var pill = document.getElementById('tabPill'), prog = document.getElementById('tabProg');
+  var run = 0;
+
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  // la conversación solo avanza mientras el teléfono está a la vista
+  var phoneVisible = true, visWaiters = [];
+  function flushVisible(){
+    if (!phoneVisible || document.hidden) return;
+    var w = visWaiters; visWaiters = []; w.forEach(function(r){ r(); });
+  }
+  function whenVisible(){
+    return (phoneVisible && !document.hidden) ? Promise.resolve() : new Promise(function(r){ visWaiters.push(r); });
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ es.forEach(function(e){ phoneVisible = e.isIntersecting; flushVisible(); }); }, { threshold:.15 })
+      .observe(document.querySelector('.phone-wrap'));
+  }
+  document.addEventListener('visibilitychange', flushVisible);
+  async function pause(ms, id){ await sleep(ms); await whenVisible(); return id === run; }
+
+  function meta(time, out){ return '<span class="meta">' + time + (out ? TICKS : '') + '</span>'; }
+
+  // FLIP: los mensajes que ya están se deslizan hacia arriba en vez de saltar
+  function flipAppend(el){
+    var kids = Array.prototype.slice.call(phoneBody.children);
+    var before = kids.map(function(k){ return k.getBoundingClientRect().top; });
+    phoneBody.appendChild(el);
+    kids.forEach(function(k, i){
+      var d = before[i] - k.getBoundingClientRect().top;
+      if (Math.abs(d) > .5) k.animate([{ transform:'translateY(' + d + 'px)' }, { transform:'none' }], { duration:520, easing:SMOOTH });
+    });
+  }
+  function enter(el){
+    el.animate([
+      { opacity:0, transform:'translateY(10px) scale(.86)', filter:'blur(4px)' },
+      { opacity:1, transform:'none', filter:'blur(0)' }
+    ], { duration:560, easing:SPRING, fill:'backwards' });
+  }
+  function addIn(text, time){
+    var el = document.createElement('div');
+    el.className = 'bubble in';
+    el.innerHTML = text + meta(time, false);
+    flipAppend(el); enter(el);
+  }
+  function addTyping(){
+    var el = document.createElement('div');
+    el.className = 'bubble out is-typing';
+    el.innerHTML = '<span class="b-dots"><i></i><i></i><i></i></span><span class="b-text"></span>';
+    flipAppend(el); enter(el);
+    return el;
+  }
+  // los puntos de "escribiendo" crecen hasta convertirse en la respuesta
+  function morph(el, text, time){
+    var r0 = el.getBoundingClientRect();
+    var t = el.querySelector('.b-text');
+    t.innerHTML = text + meta(time, true);
+    el.classList.remove('is-typing');
+    var r1 = el.getBoundingClientRect();
+    var cs = getComputedStyle(el);
+    t.style.width = (r1.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) + 'px';
+    el.style.overflow = 'hidden';
+    var a = el.animate([
+      { width:r0.width + 'px', height:r0.height + 'px' },
+      { width:r1.width + 'px', height:r1.height + 'px' }
+    ], { duration:560, easing:SMOOTH });
+    t.animate([{ opacity:0, transform:'translateY(4px)' }, { opacity:1, transform:'none' }], { duration:380, delay:200, easing:'ease-out', fill:'backwards' });
+    a.onfinish = a.oncancel = function(){ el.style.overflow = ''; t.style.width = ''; };
+  }
+  function showChip(k){
+    chipSec.textContent = (k % 2 ? 1 : 2) + ' s';
+    chip.classList.add('show');
+    clearTimeout(chipTimer);
+    chipTimer = setTimeout(function(){ chip.classList.remove('show'); }, 1600);
+  }
+
+  function setProg(f){ prog.style.transform = 'scaleX(' + f + ')'; }
+  function setActive(key){
+    var active;
+    tabs.forEach(function(t){
+      var on = t.dataset.scenario === key;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on);
+      if (on) active = t;
+    });
+    pill.style.width = active.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+    prog.style.transition = 'none'; setProg(0); void prog.offsetWidth; prog.style.transition = '';
+  }
+  function setHeader(s){
+    waName.textContent = s.name;
+    waAvatar.innerHTML = s.icon;
+    phoneClock.textContent = s.start;
+  }
+
+  // versión quieta para quien prefiere menos movimiento
+  function renderStatic(key){
     var s = scenarios[key];
-    tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.scenario === key); });
-    if (loopTimer) clearInterval(loopTimer);
-    chatScreen.classList.add('switching');
-    setTimeout(function(){
-      waName.textContent = s.name;
-      waAvatar.innerHTML = s.icon;
-      phoneBody.innerHTML = '<div class="typing" style="animation-delay:.1s"><i></i><i></i><i></i></div>';
-      chatScreen.classList.remove('switching');
-      setTimeout(function(){ renderScenario(key); }, 700);
-    }, 220);
+    setActive(key); setHeader(s); setProg(1);
+    phoneBody.innerHTML = s.messages.map(function(m, i){
+      var time = addMinutes(s.start, Math.floor(i / 2) * 2);
+      return '<div class="bubble ' + m[0] + '">' + (m[0] === 'out' ? '<span class="b-text">' + m[1] + meta(time, true) + '</span>' : m[1] + meta(time, false)) + '</div>';
+    }).join('');
+  }
+
+  async function playChat(key){
+    var id = ++run, s = scenarios[key];
+    setActive(key);
+    iphone.classList.remove('island-open');
+    chip.classList.remove('show');
+
+    // salida: la conversación anterior se desvanece hacia arriba
+    if (phoneBody.children.length) {
+      var outs = [
+        phoneBody.animate([{ opacity:1, transform:'none', filter:'blur(0)' }, { opacity:0, transform:'translateY(-16px)', filter:'blur(6px)' }], { duration:340, easing:'ease-in', fill:'forwards' }),
+        waMeta.animate([{ opacity:1, transform:'none' }, { opacity:0, transform:'translateX(-8px)' }], { duration:240, easing:'ease-in', fill:'forwards' }),
+        waAvatar.animate([{ opacity:1, transform:'none' }, { opacity:0, transform:'scale(.7)' }], { duration:240, easing:'ease-in', fill:'forwards' })
+      ];
+      await Promise.all(outs.map(function(a){ return a.finished.catch(function(){}); }));
+      if (id !== run) return;
+      outs.forEach(function(a){ a.cancel(); });
+    }
+    phoneBody.innerHTML = '';
+    setHeader(s);
+    waMeta.animate([{ opacity:0, transform:'translateX(8px)' }, { opacity:1, transform:'none' }], { duration:420, easing:SMOOTH });
+    waAvatar.animate([{ opacity:0, transform:'scale(.6)' }, { opacity:1, transform:'none' }], { duration:520, easing:SPRING });
+
+    var n = s.messages.length;
+    for (var i = 0; i < n; i++) {
+      var m = s.messages[i], time = addMinutes(s.start, Math.floor(i / 2) * 2);
+      if (m[0] === 'in') {
+        if (!await pause(i === 0 ? 600 : 1100, id)) return;
+        addIn(m[1], time);
+      } else {
+        if (!await pause(450, id)) return;
+        var tb = addTyping();
+        if (!await pause(950, id)) return;
+        morph(tb, m[1], time);
+        showChip(i);
+      }
+      phoneClock.textContent = time;
+      setProg((i + 1) / (n + 1));
+    }
+
+    // al final, Alex te avisa: la isla del teléfono se abre con el resumen
+    if (!await pause(900, id)) return;
+    islandV.textContent = NOTICE[key];
+    iphone.classList.add('island-open');
+    setProg(1);
+    if (!await pause(3200, id)) return;
+    iphone.classList.remove('island-open');
+    if (!await pause(1600, id)) return;
+    playChat(ORDER[(ORDER.indexOf(key) + 1) % ORDER.length]);
   }
 
   tabs.forEach(function(t){
+    t.setAttribute('role', 'tab');
     t.addEventListener('click', function(){
-      if (!t.classList.contains('active')) playScenario(t.dataset.scenario);
+      if (t.classList.contains('active')) return;
+      reduceMotion ? renderStatic(t.dataset.scenario) : playChat(t.dataset.scenario);
     });
   });
+  window.addEventListener('resize', function(){
+    var a = tabsWrap.querySelector('.phone-tab.active');
+    if (a) { pill.style.width = a.offsetWidth + 'px'; pill.style.transform = 'translateX(' + a.offsetLeft + 'px)'; }
+  });
 
-  tabs[0].classList.add('active');
-  waName.textContent = scenarios.colegio.name;
-  waAvatar.innerHTML = scenarios.colegio.icon;
-  renderScenario('colegio');
+  if (reduceMotion) { renderStatic('colegio'); }
+  else {
+    setHeader(scenarios.colegio);
+    playChat('colegio');
+  }
+
+  // el teléfono flota y se inclina un poco siguiendo el cursor
+  (function tilt(){
+    if (reduceMotion) return;
+    var el = document.getElementById('phoneFloat'), hero = document.querySelector('.hero');
+    var tx = 0, ty = 0, cx = 0, cy = 0, t0 = performance.now(), on = true;
+    if (window.matchMedia('(pointer: fine)').matches) {
+      hero.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect();
+        var nx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+        var ny = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+        ty = Math.max(-10, Math.min(10, nx * 22));
+        tx = Math.max(-7, Math.min(7, -ny * 16));
+      });
+      hero.addEventListener('pointerleave', function(){ tx = ty = 0; });
+    }
+    function frame(t){
+      cx += (tx - cx) * .07; cy += (ty - cy) * .07;
+      var f = Math.sin((t - t0) / 1000 * 1.1) * 6;
+      el.style.transform = 'translateY(' + f.toFixed(2) + 'px) rotateX(' + cx.toFixed(2) + 'deg) rotateY(' + cy.toFixed(2) + 'deg)';
+      if (on) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){ var was = on; on = e.isIntersecting; if (on && !was) requestAnimationFrame(frame); });
+      }).observe(hero);
+    }
+  })();
 </script>
 </body>
 </html>
