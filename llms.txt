@@ -1,0 +1,36 @@
+# Auren AI
+
+> Agentes de IA ("Alex") que contestan WhatsApp, Instagram y Facebook Messenger en segundos con la información real de cada negocio, califican a quienes escriben y avisan a una persona cuando alguien quiere comprar o agendar. Bogotá, Colombia.
+
+## Qué es
+- Alex es el agente de IA de Auren AI. Contesta en segundos, a cualquier hora, con la información que cada negocio aprueba.
+- No es un menú de opciones ni un contestador: entiende lo que la persona escribe y responde como alguien del negocio.
+- Califica quién va en serio y le avisa a una persona del equipo, con el contexto, cuando alguien quiere comprar o agendar.
+- Funciona con el mismo número de WhatsApp Business del negocio, conectado por la vía oficial de Meta.
+- Queda listo esta semana.
+
+## Para quién
+- Enfoque actual: colegios privados en Colombia (admisiones). La información del colegio pasa por aprobación humana antes de que Alex la use.
+- También sirve para cualquier negocio que vende o atiende por WhatsApp.
+
+## Planes y precios (COP)
+- Starter, solo WhatsApp: $100.000 al mes (precio pionero; antes $180.000).
+- Multiplataforma (WhatsApp, Instagram y Messenger): $300.000 al mes.
+- Business: en construcción, aún no disponible.
+- Prueba gratis de 15 días, en los 3 canales.
+
+## Cómo empezar
+- Agendar demo y empezar la prueba gratis: https://getaurenai.com/agendar-demo.html
+- WhatsApp: +57 318 170 2677 (https://wa.me/573181702677)
+- Plataforma para clientes: https://app.getaurenai.com
+
+## Páginas clave
+- [Inicio](https://getaurenai.com/): qué hace Alex, planes y precios.
+- [Chatbot de WhatsApp para colegios](https://getaurenai.com/colegios.html): admisiones 24/7.
+- [Agente de IA para WhatsApp Business en Colombia](https://getaurenai.com/chatbot-whatsapp-colombia.html): para cualquier negocio.
+- [Demo en vivo](https://getaurenai.com/demo.html): escríbele a Alex y mira cómo contesta.
+- [Privacidad y condiciones](https://getaurenai.com/privacidad.html): tratamiento de datos, eliminación de datos y condiciones del servicio.
+
+## Redes
+- Instagram: https://www.instagram.com/ai.auren/
+- Facebook: https://www.facebook.com/profile.php?id=61586114835416

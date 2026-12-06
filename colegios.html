@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chatbot de WhatsApp para colegios | Auren AI</title>
+<meta name="description" content="Alex, el agente de IA de Auren, contesta el WhatsApp de admisiones 24/7 con la información aprobada del colegio y avisa cuando una familia quiere visitar.">
+<link rel="canonical" href="https://getaurenai.com/colegios.html">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eaedf3" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Auren AI">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Chatbot de WhatsApp para colegios | Auren AI">
+<meta property="og:description" content="Alex, el agente de IA de Auren, contesta el WhatsApp de admisiones 24/7 con la información aprobada del colegio y avisa cuando una familia quiere visitar.">
+<meta property="og:url" content="https://getaurenai.com/colegios.html">
+<meta property="og:image" content="https://getaurenai.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Auren AI: Alex contesta aunque tú no puedas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chatbot de WhatsApp para colegios | Auren AI">
+<meta name="twitter:description" content="Alex, el agente de IA de Auren, contesta el WhatsApp de admisiones 24/7 con la información aprobada del colegio y avisa cuando una familia quiere visitar.">
+<meta name="twitter:image" content="https://getaurenai.com/og-image.png">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<!--
+  Diseño pulido con unslop, de Damir Sokolovsky (@heydamir), CC BY 4.0
+  https://github.com/heydamir/unslop
+-->
+<script>(function(){var t;try{t=localStorage.getItem("auren-tema")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})();</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "es-CO",
+ "url": "https://getaurenai.com/colegios.html",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Alex reemplaza al equipo de admisiones?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Alex contesta las preguntas que se repiten todos los días y le pasa a admisiones las familias que quieren visitar el colegio o agendar una entrevista. El contacto personal y las decisiones siguen siendo del colegio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Qué pasa si una familia pregunta algo que no está en la información del colegio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Alex responde con la información que el colegio aprobó. Si la pregunta se sale de ahí, no se la inventa: le avisa a una persona del colegio para que sea ella quien conteste."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Quién aprueba la información que usa Alex?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Una persona del colegio. Los costos, el calendario, los requisitos y el proceso de admisión pasan por aprobación humana antes de que Alex los use para contestar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Tenemos que cambiar el número de WhatsApp del colegio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Alex contesta desde el mismo número de WhatsApp Business del colegio, conectado por la vía oficial de Meta, sin riesgo de bloqueo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cuánto cuesta para un colegio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "El plan Starter, solo WhatsApp, cuesta $100.000 COP al mes (precio pionero; antes $180.000). El plan Multiplataforma, con WhatsApp, Instagram y Messenger, cuesta $300.000 COP al mes. Hay prueba gratis de 15 días en los 3 canales."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cuánto se demora en quedar funcionando?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Queda listo esta semana. Conectamos el WhatsApp del colegio, cargamos la información de admisiones, el colegio la aprueba y Alex empieza a contestar."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Inicio",
+   "item": "https://getaurenai.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Chatbot de WhatsApp para colegios: admisiones 24/7",
+   "item": "https://getaurenai.com/colegios.html"
+  }
+ ]
+}
+</script>
+<style>
+  :root{
+    /* rampa neutra cálida: el mostrador del negocio de noche */
+    --bg-deep: #12110f;
+    --bg: #161513;
+    --card: #1c1a18;
+    --raised: #262421;
+    --raised-2: #2f2c28;
+    --text: #efe9de;
+    --text-2: #aaa398;
+    --text-3: #8a847a;
+    --line: rgb(var(--ink-rgb) / 0.08);
+    --line-strong: rgb(var(--ink-rgb) / 0.14);
+    /* un acento: la luz de la lámpara / la pantalla que se prende */
+    --accent: #93a7ff;
+    --accent-ink: #0a0e1f;
+    --live: #4cc38a;
+
+    --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ink-rgb:239 233 222;
+    --sel:rgba(147,167,255,0.3);
+    --accent-soft:rgba(147,167,255,0.12);
+    --accent-soft-2:rgba(147,167,255,0.35);
+    --nav-bg:rgba(22,21,19,0.92);
+    --scrim:rgba(10,9,8,0.7);
+    --primary-hover:#ffffff;
+    --primary-hi:rgba(255,255,255,0.4);
+    color-scheme:dark;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ background:var(--bg); }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:15px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    opacity:0;
+  }
+  body.page-ready{ opacity:1; transition:opacity .4s var(--ease); }
+  body.page-leaving{ opacity:0; transition:opacity .24s var(--ease); }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  button{ font-family:inherit; }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
+
+  ::selection{ background:var(--sel); color:var(--text); }
+
+  /* ---------- tipografía ---------- */
+  .label{
+    font-size:14px;
+    line-height:20px;
+    font-weight:500;
+    color:var(--text-3);
+  }
+
+  h1,h2,h3{
+    margin:0;
+    font-weight:500;
+    text-wrap:balance;
+  }
+  h1{ font-size:clamp(2.5rem, 5.4vw, 4.25rem); line-height:1.04; letter-spacing:-0.03em; }
+  h2{ font-size:clamp(2rem, 3.6vw, 2.75rem); line-height:1.1; letter-spacing:-0.02em; }
+  h3{ font-size:18px; line-height:24px; letter-spacing:0; }
+
+  p{ margin:0; }
+  .lede{
+    font-size:18px;
+    line-height:28px;
+    color:var(--text-2);
+    max-width:36rem;
+  }
+  .body-sm{ font-size:15px; line-height:24px; color:var(--text-2); max-width:32rem; }
+  .mono{ font-family:var(--mono); font-variant-numeric:tabular-nums; }
+
+  .max{ max-width:1200px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .max{ padding:0 20px; } }
+
+  /* ---------- entrada ---------- */
+  .reveal{ opacity:0; transform:translateY(8px); transition:opacity .4s var(--ease), transform .4s var(--ease); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal.d1{ transition-delay:.05s; }
+  .reveal.d2{ transition-delay:.1s; }
+  .reveal.d3{ transition-delay:.15s; }
+  .reveal.d4{ transition-delay:.2s; }
+  @media (prefers-reduced-motion: reduce){
+    body{ opacity:1 !important; transition:none !important; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    * { animation-duration:.001ms !important; animation-iteration-count:1 !important; }
+  }
+
+  /* ---------- navegación ---------- */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    border-bottom:1px solid transparent;
+    transition:background-color .2s var(--ease), border-color .2s var(--ease);
+  }
+  .nav.scrolled{ background:var(--nav-bg); border-bottom-color:var(--line); }
+  .nav-inner{
+    max-width:1200px; margin:0 auto; padding:0 32px;
+    height:64px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  @media (max-width:640px){ .nav-inner{ padding:0 20px; } }
+  .brand{ display:flex; align-items:center; gap:8px; color:var(--text); }
+  .brand-mark{ flex-shrink:0; }
+  .brand span{ font-weight:600; font-size:17px; }
+
+  .nav-links{ display:flex; align-items:center; gap:32px; }
+  .nav-link{
+    font-size:14px; font-weight:500; color:var(--text-2);
+    transition:color .15s var(--ease); position:relative; padding:4px 0;
+  }
+  .nav-link:hover, .nav-link.active{ color:var(--text); }
+  .nav-link.active::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px; background:var(--text);
+  }
+
+  .nav-cta{ display:flex; align-items:center; gap:20px; }
+  .nav-login{ font-size:14px; font-weight:500; color:var(--text-2); transition:color .15s var(--ease); }
+  .nav-login:hover{ color:var(--text); }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    height:44px; padding:0 20px;
+    border-radius:10px; font-size:15px; font-weight:500;
+    border:1px solid transparent; cursor:pointer;
+    transition:background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), transform .15s var(--ease);
+    white-space:nowrap;
+  }
+  .btn:active{ transform:scale(.98); }
+  .btn-sm{ height:36px; padding:0 16px; font-size:14px; border-radius:8px; }
+  .btn-primary{ background:var(--text); color:var(--accent-ink); box-shadow:inset 0 1px 0 var(--primary-hi); }
+  .btn-primary:hover{ background:var(--primary-hover); }
+  .btn-ghost{ background:var(--raised); border-color:var(--line-strong); color:var(--text); box-shadow:inset 0 1px 0 rgba(255,255,255,0.06); }
+  .btn-ghost:hover{ background:var(--raised-2); }
+  .btn-block{ width:100%; }
+
+  .burger{ display:none; width:36px; height:36px; border-radius:8px; border:1px solid var(--line-strong); background:transparent; align-items:center; justify-content:center; cursor:pointer; }
+  .burger span, .burger span::before, .burger span::after{
+    content:""; display:block; width:16px; height:1.5px; background:var(--text); position:relative; transition:transform .2s var(--ease), opacity .2s var(--ease);
+  }
+  .burger span::before, .burger span::after{ position:absolute; left:0; }
+  .burger span::before{ top:-5px; }
+  .burger span::after{ top:5px; }
+  .burger.open span{ background:transparent; }
+  .burger.open span::before{ transform:translateY(5px) rotate(45deg); }
+  .burger.open span::after{ transform:translateY(-5px) rotate(-45deg); }
+
+  .mobile-backdrop{
+    position:fixed; inset:0; z-index:105; background:var(--scrim);
+    opacity:0; pointer-events:none; transition:opacity .2s var(--ease);
+  }
+  .mobile-backdrop.open{ opacity:1; pointer-events:auto; }
+
+  .mobile-panel{
+    position:fixed; top:0; right:0; height:100%; width:100%; max-width:320px;
+    background:var(--bg-deep); z-index:110; padding:16px 24px 40px;
+    border-left:1px solid var(--line);
+    display:flex; flex-direction:column; overflow-y:auto;
+    transform:translateX(100%); transition:transform .3s var(--ease);
+  }
+  .mobile-panel.open{ transform:translateX(0); }
+  .mobile-close{
+    align-self:flex-end; width:36px; height:36px; border-radius:8px; margin-bottom:24px;
+    border:1px solid var(--line-strong); background:transparent; color:var(--text);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; cursor:pointer;
+    transition:background-color .15s var(--ease);
+  }
+  .mobile-close:hover{ background:var(--raised); }
+  .mobile-panel a{
+    font-size:17px; font-weight:500; color:var(--text);
+    padding:12px 0; border-bottom:1px solid var(--line);
+  }
+  .mobile-panel .btn{ width:100%; margin-top:12px; border-bottom:none; padding:0 20px; }
+  .mobile-panel a.btn-primary{ color:var(--accent-ink); }
+  .mobile-panel .btn:first-of-type{ margin-top:24px; }
+  @media (prefers-reduced-motion: reduce){ .mobile-panel{ transition:none; } .mobile-backdrop{ transition:none; } }
+
+  @media (max-width:900px){
+    .nav-links{ display:none; }
+    .nav-cta > .btn, .nav-cta > .nav-login{ display:none; }
+    .burger{ display:flex; }
+  }
+
+  /* ---------- secciones ---------- */
+  section{ position:relative; }
+  .band{ padding:112px 0; }
+  .band.alt{ background:var(--bg-deep); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  @media (max-width:640px){ .band{ padding:80px 0; } }
+
+  .section-head{ display:flex; flex-wrap:wrap; gap:24px; justify-content:space-between; align-items:flex-end; margin-bottom:48px; }
+  .section-head h2{ margin-top:12px; max-width:40rem; }
+
+  /* ---------- confianza ---------- */
+  .trust-strip{ display:grid; grid-template-columns:repeat(3, 1fr); gap:40px; }
+  @media (max-width:800px){ .trust-strip{ grid-template-columns:1fr; gap:32px; } }
+  .trust-item p{ margin-top:8px; font-size:15px; line-height:24px; color:var(--text-2); }
+
+  /* ---------- footer ---------- */
+  footer{ padding:48px 0 40px; border-top:1px solid var(--line); }
+  .footer-row{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+  .footer-brand{ font-weight:600; font-size:17px; }
+  .footer-meta{ font-size:13px; color:var(--text-3); }
+  .footer-links{ display:flex; flex-wrap:wrap; gap:20px; }
+  .footer-links a{ font-size:13px; color:var(--text-2); transition:color .15s var(--ease); }
+  .footer-links a:hover{ color:var(--text); }
+
+  /* =====================================================================
+     Animaciones (patrones de frontend-ui-animator, adaptados a HTML + CSS)
+     Solo transform, opacity y filter. Una curva: var(--ease)
+     ===================================================================== */
+  @media (prefers-reduced-motion: no-preference){ html{ scroll-behavior:smooth; } }
+
+  /* 1. Entrada del encabezado: titular palabra por palabra, luego el resto */
+  .h-word{ display:inline-block; opacity:0; transform:translateY(16px); filter:blur(6px); }
+  .hero-in .h-word{ animation:wordIn .8s var(--ease) both; animation-delay:calc(var(--w) * 55ms + 120ms); }
+  @keyframes wordIn{ to{ opacity:1; transform:none; filter:blur(0); } }
+
+  .intro{ opacity:0; transform:translateY(12px); }
+  .hero-in .intro{ animation:fadeUp .7s var(--ease) both; animation-delay:var(--d, 0ms); }
+  @keyframes fadeUp{ to{ opacity:1; transform:none; } }
+
+
+
+  /* 2. Aparición escalonada al hacer scroll */
+  .reveal-item{ opacity:0; transform:translateY(12px); transition:opacity .5s var(--ease), transform .5s var(--ease); transition-delay:calc(var(--i, 0) * 80ms + 100ms); }
+  .in .reveal-item{ opacity:1; transform:none; }
+
+  /* 3. Hover: foco de luz que sigue el cursor en las tarjetas */
+  .spot{ position:relative; isolation:isolate; }
+  .spot::after{
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1;
+    background:radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--ink-rgb) / 0.06), transparent 70%);
+    opacity:0; transition:opacity .3s var(--ease);
+  }
+  .spot:hover::after{ opacity:1; }
+
+  /* microinteracciones en botones y enlaces */
+  .btn:not(:disabled):hover{ transform:translateY(-1px); }
+  .btn:not(:disabled):active{ transform:translateY(0) scale(.98); }
+  .btn svg{ transition:transform .2s var(--ease); }
+  .btn:hover svg{ transform:translateX(2px); }
+
+  .nav-link::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px; background:var(--text);
+    transform:scaleX(0); transform-origin:left; transition:transform .25s var(--ease);
+  }
+  .nav-link:hover::after, .nav-link.active::after{ transform:scaleX(1); }
+  .nav.scrolled{ backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+
+  .footer-links a, .nav-login{ position:relative; }
+
+  /* Accesibilidad: sin movimiento si el usuario lo pide */
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; transition-delay:0ms !important; }
+    .h-word, .intro, .reveal-item{ opacity:1 !important; transform:none !important; filter:none !important; }
+  }
+
+  /* ---------- encabezado de página (páginas internas) ---------- */
+  .page-header{ padding:160px 0 48px; }
+  .page-header .label{ display:inline-flex; align-items:center; gap:8px; }
+  .page-header .live-dot{ width:8px; height:8px; border-radius:50%; background:var(--live); flex-shrink:0; }
+  .page-header h1{ margin-top:20px; max-width:48rem; }
+  .page-header h1 .soft{ color:var(--text-2); }
+  .page-header .lede{ margin-top:20px; }
+  @media (max-width:640px){ .page-header{ padding:120px 0 32px; } }
+
+
+  /* ---------- página legal ---------- */
+  [id]{ scroll-margin-top:96px; }
+  .legal{ max-width:768px; }
+  .legal-band{ padding:16px 0 112px; }
+  .legal-toc{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; margin-bottom:24px; }
+  .legal-toc p{ font-size:13px; color:var(--text-3); margin:0 0 12px; }
+  .legal-toc ol{ margin:0; padding:0; list-style:none; counter-reset:toc; display:flex; flex-direction:column; }
+  .legal-toc li{ counter-increment:toc; border-top:1px solid var(--line); }
+  .legal-toc li:first-child{ border-top:0; }
+  .legal-toc a{ display:grid; grid-template-columns:32px 1fr auto; align-items:center; gap:8px; padding:12px 0; font-size:15px; line-height:22px; color:var(--text); transition:color .15s var(--ease); }
+  .legal-toc a::before{ content:counter(toc, decimal-leading-zero); font-family:var(--mono); font-size:12px; color:var(--text-3); }
+  .legal-toc a::after{ content:"→"; color:var(--text-3); transition:transform .2s var(--ease), color .15s var(--ease); }
+  .legal-toc a:hover{ color:var(--text); }
+  .legal-toc a:hover::after{ transform:translateX(3px); color:var(--text); }
+
+  .policy-card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; }
+  @media (min-width:640px){ .policy-card{ padding:48px; } }
+  .policy-card + .policy-card{ margin-top:24px; }
+  .policy-card > .section-title{ margin:0 0 8px; font-size:28px; line-height:34px; font-weight:500; letter-spacing:-0.01em; }
+  .policy-updated{ font-family:var(--mono); font-size:12px; color:var(--text-3); margin-bottom:32px; }
+  .policy-list{ display:flex; flex-direction:column; gap:32px; }
+  .policy-item h3{ font-size:18px; line-height:26px; }
+  .policy-item p{ margin-top:8px; font-size:15px; line-height:26px; color:var(--text-2); }
+  .policy-item ul{ list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .policy-item li{ font-size:15px; color:var(--text); padding-left:20px; position:relative; line-height:24px; }
+  .policy-item li::before{ content:""; position:absolute; left:2px; top:11px; width:4px; height:4px; border-radius:50%; background:var(--text-3); }
+  .policy-item strong{ color:var(--text); font-weight:500; }
+  .policy-item h4{ margin:20px 0 0; font-size:15px; font-weight:500; color:var(--text); }
+  .policy-item a{ color:var(--text); text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:3px; transition:text-decoration-color .15s var(--ease); }
+  .policy-item a:hover{ text-decoration-color:var(--text); }
+  .pendiente{ background:var(--accent-soft); border:1px solid var(--accent-soft-2); color:var(--accent); padding:1px 6px; border-radius:4px; font-size:.85em; font-weight:500; }
+
+
+  /* ---------- tema claro ---------- */
+  :root[data-theme="light"]{ color-scheme:light;
+    --bg-deep:#e2e6ee; --bg:#eaedf3; --card:#f7f8fb; --raised:#e4e8ef; --raised-2:#d7dce6;
+    --text:#0a0e1f; --text-2:#424a66; --text-3:#5b6380;
+    --line:rgba(10,14,31,0.11); --line-strong:rgba(10,14,31,0.19);
+    --accent:#4a56c9; --accent-ink:#ffffff; --live:#16a34a;
+    --ink-rgb:10 14 31;
+    --shadow-sm:0 1px 2px rgba(10,14,31,0.06);
+    --shadow-md:0 1px 2px rgba(10,14,31,0.05), 0 8px 24px rgba(10,14,31,0.06);
+    --sel:rgba(74,86,201,0.18); --accent-soft:rgba(74,86,201,0.08); --accent-soft-2:rgba(74,86,201,0.3); --nav-bg:rgba(234,237,243,0.88); --scrim:rgba(10,14,31,0.35); --primary-hover:#19224a; --primary-hi:rgba(255,255,255,0.12); }
+  :where(:root[data-theme="light"]) .island-k{ color:#97a0bd; }
+  :where(:root[data-theme="light"]) .island-v{ color:#f5f7fb; }
+  :where(:root[data-theme="light"]) .feature{ background:var(--card); }
+  :where(:root[data-theme="light"]) .feature-grid{ box-shadow:var(--shadow-md); }
+  :where(:root[data-theme="light"]) .plan, :where(:root[data-theme="light"]) .channel-card, :where(:root[data-theme="light"]) .inbox, :where(:root[data-theme="light"]) .form-card, :where(:root[data-theme="light"]) .legal-toc, :where(:root[data-theme="light"]) .policy-card, :where(:root[data-theme="light"]) .handoff{ background:var(--card); box-shadow:var(--shadow-md); }
+  :where(:root[data-theme="light"]) .plan.featured{ background:var(--card); border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), var(--shadow-md); }
+  :where(:root[data-theme="light"]) .plan.featured .plan-badge{ background:var(--raised); }
+  :where(:root[data-theme="light"]) .channel-card.main{ background:var(--card); border-color:var(--line-strong); }
+  :where(:root[data-theme="light"]) .phone-tabs{ background:var(--card); box-shadow:var(--shadow-sm); }
+  :where(:root[data-theme="light"]) .phone-tab.active, :where(:root[data-theme="light"]) .tab-pill{ background:var(--raised); }
+  :where(:root[data-theme="light"]) .btn-ghost{ background:var(--card); border-color:var(--line-strong); box-shadow:var(--shadow-sm); }
+  :where(:root[data-theme="light"]) .btn-ghost:hover{ background:var(--raised); }
+  :where(:root[data-theme="light"]) .iphone-screen{ background:#f2f4f8; }
+  :where(:root[data-theme="light"]) .bubble.in{ background:#ffffff; border-color:var(--line); box-shadow:var(--shadow-sm); }
+  :where(:root[data-theme="light"]) .float-chip{ box-shadow:var(--shadow-md); }
+  :where(:root[data-theme="light"]) .nav.scrolled{ -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+
+  /* botón de tema */
+  .theme-toggle{ width:36px; height:36px; border-radius:8px; border:1px solid var(--line-strong); background:transparent; color:var(--text);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; cursor:pointer; transition:background-color .15s var(--ease); }
+  .theme-toggle:hover{ background:var(--raised); }
+  .theme-toggle:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .theme-toggle svg{ transition:transform .5s var(--ease); }
+  .theme-toggle:active svg{ transform:rotate(-30deg) scale(.9); }
+  .theme-toggle .i-moon{ display:none; }
+  :root[data-theme="light"] .theme-toggle .i-sun{ display:none; }
+  :root[data-theme="light"] .theme-toggle .i-moon{ display:block; }
+  @media (max-width:900px){ .nav-cta{ gap:10px; } }
+  :root[data-theme="light"] .logo-d, :root:not([data-theme="light"]) .logo-l{ display:none !important; }
+  html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after{
+    transition:background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease), fill .35s var(--ease) !important; }
+  .policy-cta{ margin-top:28px; display:flex; flex-wrap:wrap; gap:12px; }
+  .policy-item ol{ margin:12px 0 0; padding-left:22px; display:flex; flex-direction:column; gap:8px; }
+  .policy-item ol li{ padding-left:4px; }
+  .policy-item ol li::before{ display:none; }
+  .policy-note{ margin-top:12px; font-size:13px; line-height:20px; color:var(--text-3); }
+</style>
+<noscript><style>body{ opacity:1 !important; } .reveal, .reveal-item, .intro, .h-word{ opacity:1; transform:none; filter:none; }</style></noscript>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <img class="brand-mark logo-d" src="logo.png" width="24" height="24" alt="" aria-hidden="true"><img class="brand-mark logo-l" src="logo-claro.png" width="24" height="24" alt="" aria-hidden="true">
+      <span>Auren AI</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Inicio</a>
+      <a href="demo.html" class="nav-link">Demo</a>
+      <a href="agendar-demo.html" class="nav-link">Agendar demo</a>
+      <a href="privacidad.html" class="nav-link">Privacidad</a>
+    </div>
+
+    <div class="nav-cta">
+      <a href="https://app.getaurenai.com/login" class="nav-login">Iniciar sesión</a>
+      <a href="agendar-demo.html" class="btn btn-primary btn-sm">Agendar demo</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo claro"><svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-backdrop" id="mobileBackdrop"></div>
+<div class="mobile-panel" id="mobilePanel">
+  <button class="mobile-close" id="mobileClose" aria-label="Cerrar menú">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="index.html">Inicio</a>
+  <a href="demo.html">Demo</a>
+  <a href="agendar-demo.html">Agendar demo</a>
+  <a href="privacidad.html">Privacidad</a>
+  <a href="https://app.getaurenai.com/login" class="btn btn-ghost">Iniciar sesión</a>
+  <a href="agendar-demo.html" class="btn btn-primary">Agendar demo</a>
+</div>
+
+<header class="page-header">
+  <div class="max">
+    <span class="label intro" style="--d:0ms">Para colegios</span>
+    <h1 id="heroTitle">Chatbot de WhatsApp para colegios: admisiones 24/7</h1>
+    <p class="lede intro" style="--d:480ms">Las familias escriben de noche, el fin de semana y en vacaciones. Alex, el agente de IA de Auren, les contesta en segundos con la información que el colegio aprobó y le avisa a admisiones cuando una familia quiere conocer el colegio.</p>
+  </div>
+</header>
+
+<main>
+  <section class="legal-band">
+    <div class="max legal">
+
+      <nav class="legal-toc intro" style="--d:600ms" aria-label="Contenido de esta página">
+        <p>Contenido</p>
+        <ol>
+          <li><a href="#admisiones-sin-horario">Las familias no escriben en horario de oficina</a></li>
+          <li><a href="#como-trabaja-alex">Cómo trabaja Alex en admisiones</a></li>
+          <li><a href="#informacion-aprobada">La información del colegio pasa por aprobación humana</a></li>
+          <li><a href="#whatsapp-oficial">El mismo WhatsApp del colegio, el oficial de Meta</a></li>
+          <li><a href="#planes">Planes y prueba gratis</a></li>
+          <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
+        </ol>
+      </nav>
+
+      <div class="policy-card" id="admisiones-sin-horario">
+        <h2 class="section-title">Las familias no escriben en horario de oficina</h2>
+        <div class="policy-list">
+          <div class="policy-item">
+            <h3>Los papás averiguan cuando tienen tiempo</h3>
+            <p>Buscar colegio es algo que muchas familias hacen en la noche, después del trabajo, o el fin de semana. También en vacaciones, justo cuando la oficina de admisiones está cerrada o con menos gente.</p>
+            <p>Si una mamá escribe a las 9:30 p. m. preguntando por cupo y la respuesta le llega al otro día a media mañana, es muy probable que ya les haya escrito a otros colegios. En admisiones, contestar rápido es parte de causar una buena primera impresión.</p>
+          </div>
+          <div class="policy-item">
+            <h3>Las mismas preguntas, muchas veces al día</h3>
+            <p>En temporada de admisiones el WhatsApp del colegio se llena de preguntas parecidas:</p>
+            <ul><li>¿Hay cupo para quinto el próximo año?</li><li>¿Cuánto vale la matrícula y cuánto la pensión?</li><li>¿Cuál es el horario de los niños?</li><li>¿Tienen ruta para mi barrio?</li><li>¿Cómo es el proceso de admisión y cuándo son las entrevistas?</li></ul>
+            <p>Contestarlas una por una le quita horas al equipo de admisiones, que debería estar atendiendo visitas y entrevistas, no copiando y pegando la tabla de costos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="policy-card" id="como-trabaja-alex">
+        <h2 class="section-title">Cómo trabaja Alex en admisiones</h2>
+        <div class="policy-list">
+          <div class="policy-item">
+            <h3>Contesta en segundos, con la información del colegio</h3>
+            <p>Alex es el agente de IA de Auren. Contesta el WhatsApp del colegio en segundos, a cualquier hora, con la información que el colegio aprobó: costos, calendario, horarios, ruta, requisitos y pasos del proceso de admisión.</p>
+            <p>Escribe como alguien del colegio, no como un menú de opciones. La familia pregunta con sus palabras y recibe una respuesta clara, sin tener que marcar «1» o «2».</p>
+          </div>
+          <div class="policy-item">
+            <h3>Identifica a las familias que van en serio</h3>
+            <p>Mientras conversa, Alex entiende para qué grado buscan cupo, para cuándo y qué información ya recibió la familia. Así distingue a quien solo está comparando de quien ya quiere conocer el colegio.</p>
+          </div>
+          <div class="policy-item">
+            <h3>Avisa a admisiones en el momento justo</h3>
+            <p>Cuando una familia quiere visitar el colegio o agendar una entrevista, Alex le avisa a una persona de admisiones con un resumen: qué grado busca, qué ya sabe y cómo contactarla. Admisiones llega a la conversación con el contexto completo, sin volver a preguntar lo mismo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="policy-card" id="informacion-aprobada">
+        <h2 class="section-title">La información del colegio pasa por aprobación humana</h2>
+        <div class="policy-list">
+          <div class="policy-item">
+            <h3>Nada se publica sin que el colegio lo revise</h3>
+            <p>La base de conocimiento de Alex se arma con la información real del colegio: costos, calendario académico, requisitos y proceso de admisión. Antes de que Alex la use, una persona del colegio la revisa y la aprueba.</p>
+            <p>Si algo cambia, como una fecha de entrevistas o el valor de la pensión del próximo año, se actualiza y se vuelve a aprobar. Así las familias reciben siempre la misma respuesta, la correcta.</p>
+          </div>
+          <div class="policy-item">
+            <h3>Sobre los ejemplos de nuestra página</h3>
+            <p>En la página principal mostramos un ejemplo con el «Colegio San Rafael», una matrícula de $850.000 y una pensión de $420.000. Ese colegio y esas cifras son ilustrativos: sirven para mostrar cómo funciona Alex, no son precios de un colegio real.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="policy-card" id="whatsapp-oficial">
+        <h2 class="section-title">El mismo WhatsApp del colegio, el oficial de Meta</h2>
+        <div class="policy-list">
+          <div class="policy-item">
+            <h3>Sin cambiar de número</h3>
+            <p>Alex contesta desde el mismo número de WhatsApp Business que las familias ya conocen. La conexión es la oficial de Meta, así que no hay riesgo de que bloqueen el número por usar herramientas no autorizadas.</p>
+            <p>Si el colegio también recibe mensajes por Instagram o Facebook Messenger, el plan Multiplataforma atiende los 3 canales a la vez.</p>
+          </div>
+          <div class="policy-item">
+            <h3>Queda listo esta semana</h3>
+            <p>No es un proyecto de meses. Conectamos el WhatsApp del colegio, cargamos la información de admisiones, el colegio la aprueba y Alex empieza a contestar.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="policy-card" id="planes">
+        <h2 class="section-title">Planes y prueba gratis</h2>
+        <div class="policy-list">
+          <div class="policy-item">
+            <h3>Precios claros, en pesos colombianos</h3>
+            <ul><li><strong>Starter, solo WhatsApp:</strong> $100.000 COP al mes. Es precio pionero; antes costaba $180.000.</li><li><strong>Multiplataforma (WhatsApp, Instagram y Messenger):</strong> $300.000 COP al mes.</li><li><strong>Prueba gratis de 15 días</strong>, en los 3 canales, elijas el plan que elijas.</li></ul>
+            <p>Para empezar, agenda una demo: te mostramos a Alex contestando con información de ejemplo y arrancas tu prueba gratis.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="policy-card" id="preguntas-frecuentes">
+        <h2 class="section-title">Preguntas frecuentes</h2>
+        <div class="policy-list">
+          <div class="policy-item">
+            <h3>¿Alex reemplaza al equipo de admisiones?</h3>
+            <p>No. Alex contesta las preguntas que se repiten todos los días y le pasa a admisiones las familias que quieren visitar el colegio o agendar una entrevista. El contacto personal y las decisiones siguen siendo del colegio.</p>
+          </div>
+          <div class="policy-item">
+            <h3>¿Qué pasa si una familia pregunta algo que no está en la información del colegio?</h3>
+            <p>Alex responde con la información que el colegio aprobó. Si la pregunta se sale de ahí, no se la inventa: le avisa a una persona del colegio para que sea ella quien conteste.</p>
+          </div>
+          <div class="policy-item">
+            <h3>¿Quién aprueba la información que usa Alex?</h3>
+            <p>Una persona del colegio. Los costos, el calendario, los requisitos y el proceso de admisión pasan por aprobación humana antes de que Alex los use para contestar.</p>
+          </div>
+          <div class="policy-item">
+            <h3>¿Tenemos que cambiar el número de WhatsApp del colegio?</h3>
+            <p>No. Alex contesta desde el mismo número de WhatsApp Business del colegio, conectado por la vía oficial de Meta, sin riesgo de bloqueo.</p>
+          </div>
+          <div class="policy-item">
+            <h3>¿Cuánto cuesta para un colegio?</h3>
+            <p>El plan Starter, solo WhatsApp, cuesta $100.000 COP al mes (precio pionero; antes $180.000). El plan Multiplataforma, con WhatsApp, Instagram y Messenger, cuesta $300.000 COP al mes. Hay prueba gratis de 15 días en los 3 canales.</p>
+          </div>
+          <div class="policy-item">
+            <h3>¿Cuánto se demora en quedar funcionando?</h3>
+            <p>Queda listo esta semana. Conectamos el WhatsApp del colegio, cargamos la información de admisiones, el colegio la aprueba y Alex empieza a contestar.</p>
+          </div>
+        </div>
+        <div class="policy-cta">
+          <a href="agendar-demo.html" class="btn btn-primary">Agendar demo para mi colegio</a>
+          <a href="https://wa.me/573181702677" class="btn btn-ghost">Hablar por WhatsApp</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="max footer-row">
+    <span class="footer-brand">Auren AI</span>
+    <div class="footer-links">
+      <a href="demo.html">Demo</a>
+      <a href="agendar-demo.html">Agendar demo</a>
+      <a href="colegios.html">Para colegios</a>
+      <a href="chatbot-whatsapp-colombia.html">Chatbot de WhatsApp</a>
+      <a href="privacidad.html#politica-privacidad">Privacidad</a>
+      <a href="privacidad.html#condiciones-del-servicio">Términos</a>
+      <a href="privacidad.html#eliminacion-de-datos">Eliminación de datos</a>
+      <a href="https://wa.me/573181702677">WhatsApp</a>
+      <a href="https://www.instagram.com/ai.auren/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61586114835416" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <span class="footer-meta">Bogotá, Colombia · © 2026 Auren AI</span>
+  </div>
+</footer>
+
+<script>
+  // transición de página: fundido al cargar y antes de seguir enlaces internos
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // titular del hero partido en palabras para la entrada escalonada
+  (function splitHeroWords(){
+    var h1 = document.getElementById('heroTitle');
+    if (!h1) return;
+    var w = 0;
+    function wrap(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(child){
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function(part){
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var span = document.createElement('span');
+            span.className = 'h-word';
+            span.style.setProperty('--w', w++);
+            span.textContent = part;
+            frag.appendChild(span);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1) {
+          wrap(child);
+        }
+      });
+    }
+    h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+    wrap(h1);
+  })();
+
+  // cifras que cuentan hasta su valor
+  function countUp(el){
+    var target = parseInt(el.dataset.count, 10), prefix = el.dataset.prefix || '';
+    if (reduceMotion) return;
+    var dur = 1400, t0 = null;
+    function frame(t){
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + Math.round(target * eased).toLocaleString('es-CO');
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    el.textContent = prefix + '0';
+    requestAnimationFrame(frame);
+  }
+
+  var heroStarted = false;
+  function startHero(){
+    if (heroStarted) return;
+    heroStarted = true;
+    document.body.classList.add('hero-in');
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      if (!reduceMotion) el.textContent = (el.dataset.prefix || '') + '0';
+      setTimeout(function(){ countUp(el); }, 800);
+    });
+  }
+
+  function showPage(){ document.body.classList.remove('page-leaving'); document.body.classList.add('page-ready'); startHero(); }
+  window.addEventListener('pageshow', showPage);
+  requestAnimationFrame(showPage);
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) === '#') return;
+    if (a.target === '_blank' || a.hasAttribute('download')) return;
+    if (/^https?:\/\//i.test(href) || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
+    e.preventDefault();
+    document.body.classList.remove('page-ready');
+    document.body.classList.add('page-leaving');
+    setTimeout(function(){ window.location.href = href; }, 220);
+  });
+
+  // barra de navegación con fondo al hacer scroll
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 12); }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  // menú móvil
+  var burger = document.getElementById('burger');
+  var panel = document.getElementById('mobilePanel');
+  var mobileBackdrop = document.getElementById('mobileBackdrop');
+  var mobileClose = document.getElementById('mobileClose');
+  function closeMobileMenu(){
+    panel.classList.remove('open');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded', false);
+    mobileBackdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  burger.addEventListener('click', function(){
+    var open = panel.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    mobileBackdrop.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mobileBackdrop.addEventListener('click', closeMobileMenu);
+  mobileClose.addEventListener('click', closeMobileMenu);
+  panel.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', closeMobileMenu);
+  });
+
+  // orden de aparición: cada hijo directo de un grupo recibe su índice
+  document.querySelectorAll('[data-stagger]').forEach(function(group){
+    Array.prototype.forEach.call(group.children, function(child, i){
+      if (!child.style.getPropertyValue('--i')) child.style.setProperty('--i', i);
+    });
+  });
+
+  // foco de luz que sigue el cursor en tarjetas
+  document.querySelectorAll('.spot').forEach(function(card){
+    card.addEventListener('pointermove', function(e){
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // aparición al hacer scroll
+  var targets = document.querySelectorAll('.reveal:not(.in)');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold:.15 });
+    targets.forEach(function(t){ io.observe(t); });
+  } else {
+    targets.forEach(function(t){ t.classList.add('in'); });
+  }
+
+</script>
+<script>{
+  const root = document.documentElement, btn = document.getElementById('themeToggle'), KEY = 'auren-tema';
+  const label = () => { if (btn) btn.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'); };
+  let animTimer;
+  const setTheme = (t, animate) => {
+    if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('theme-anim'); clearTimeout(animTimer);
+      animTimer = setTimeout(() => root.classList.remove('theme-anim'), 450);
+    }
+    root.dataset.theme = t; label();
+  };
+  label();
+  if (btn) btn.addEventListener('click', () => {
+    const t = root.dataset.theme === 'light' ? 'dark' : 'light';
+    setTheme(t, true);
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+  });
+  const mq = matchMedia('(prefers-color-scheme: light)');
+  const follow = e => { let saved = null; try { saved = localStorage.getItem(KEY); } catch (_) {} if (!saved) setTheme(e.matches ? 'light' : 'dark', true); };
+  if (mq.addEventListener) mq.addEventListener('change', follow);
+}</script>
+</body>
+</html>
